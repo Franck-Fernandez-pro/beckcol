@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Home · vide — sombre</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.t{--background:#1E1C19;--foreground:#EBE6DE;--card:#272420;--card-foreground:#EBE6DE;--muted:#302C27;--muted-foreground:#ADA598;--primary:#D6BC92;--primary-foreground:#2A2114;--primary-text:#D6BC92;--accent:#3A3328;--accent-foreground:#F0E3CC;--destructive:#E08B80;--destructive-foreground:#2A1512;--border:#39342D;--input:#39342D;--ring:#96784C;--radius:12px;--overlay:rgba(0,0,0,0.6);--kb:#2B2925;--key:#5E5A54;--key2:#45413C;--shadow:0 6px 20px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.3);--font-sans:'Inter', system-ui, sans-serif}
+.t button{font:inherit;color:inherit;cursor:pointer}
+.t p,.t h1,.t h2,.t h3,.t ol,.t ul{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="t" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased">
+<div style="height: 59px; flex-shrink: 0"></div>
+<header style="padding: 12px 20px 20px"><h1 style="font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.025em">BeckCol</h1></header>
+<main style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 40px 140px; text-align: center">
+<div style="width: 120px; height: 120px; border-radius: 60px; background: var(--accent); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="84" height="84" viewBox="0 0 96 96"><rect x="6" y="44" width="11" height="34" rx="5.5" fill="var(--ring)" opacity="0.55"></rect><rect x="23" y="26" width="11" height="52" rx="5.5" fill="var(--ring)" opacity="0.55"></rect><rect x="40" y="36" width="11" height="42" rx="5.5" fill="var(--ring)" opacity="0.55"></rect><rect x="57" y="18" width="11" height="60" rx="5.5" fill="var(--primary)" opacity="1"></rect><rect x="74" y="30" width="11" height="48" rx="5.5" fill="var(--ring)" opacity="0.55"></rect></svg></div>
+<h2 style="font-size: 20px; line-height: 26px; font-weight: 600">Aucune entrée pour l'instant</h2>
+<p style="font-size: 15px; line-height: 22px; color: var(--muted-foreground)">Quand une émotion te bouscule, note la situation, tes pensées et ce que tu ressens. Tu pourras compléter plus tard, au calme.</p>
+<p style="font-size: 15px; line-height: 22px; font-weight: 500; color: var(--foreground)">Touche + pour commencer.</p>
+</main>
+<button aria-label="Nouvelle entrée" style="position: absolute; right: 20px; bottom: 50px; width: 60px; height: 60px; border-radius: 30px; border: none; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -13,12 +13,16 @@ Une utilisation de la grille des cinq colonnes pour une situation donnée.
 _Avoid_: fiche, tableau, record, note
 
 **Draft** (« brouillon ») :
-Entry à laquelle il manque au moins un élément requis pour être complète. C'est un état déduit du contenu, jamais choisi.
+Entry que je n'ai pas encore terminée.
 _Avoid_: en cours, incomplete
 
 **Completed Entry** (« terminée ») :
-Entry qui a une Situation, au moins une Automatic Thought, au moins une Emotion (chacune notée avant puis réévaluée dans l'Outcome), et au moins une Realistic Thought. La Questioning est facultative.
+Entry que j'ai déclarée terminée à l'étape Résultat, complète ou non. Elle reste terminée si je la modifie ensuite.
 _Avoid_: done, finished, validée
+
+**Title** (« titre ») :
+Nom court que je donne à une Entry. Sans lui, l'Entry est désignée par le début de sa Situation.
+_Avoid_: nom, libellé, objet
 
 **Situation Date** (« date de la situation ») :
 Moment où la Situation s'est produite, distinct du moment où l'Entry a été saisie.
@@ -41,6 +45,10 @@ _Avoid_: confidence, certitude, croyance
 **Emotion** (« émotion ») :
 État affectif nommé (Tristesse, Anxiété, Colère…), noté avec son Intensity avant, puis réévalué dans l'Outcome.
 _Avoid_: feeling, sentiment, ressenti
+
+**Custom Emotion** (« émotion perso ») :
+Emotion que j'ai nommée moi-même, hors de la liste proposée. Elle m'est reproposée dans les Entries suivantes.
+_Avoid_: émotion personnalisée, autre émotion
 
 **Intensity** (« intensité ») :
 Force d'une Emotion, de 0 à 10.

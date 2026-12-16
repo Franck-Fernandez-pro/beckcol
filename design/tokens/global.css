@@ -1,0 +1,86 @@
+/*
+ * BeckCol — direction « Sable »
+ * Tokens shadcn / React Native Reusables pour Uniwind (Tailwind v4).
+ *
+ * À fusionner dans le global.css du projet (celui déclaré dans metro.config.js
+ * via withUniwindConfig({ cssEntryFile: './global.css' })).
+ * Si le template React Native Reusables a déjà créé ces variables, remplace
+ * seulement leurs valeurs : Uniwind exige que light et dark déclarent
+ * exactement le même ensemble de variables.
+ *
+ * L'app suit le réglage système (clair / sombre) : aucun sélecteur de thème.
+ */
+
+@import 'tailwindcss';
+@import 'uniwind';
+
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: #F9F7F3;
+      --color-foreground: #2A2621;
+      --color-card: #FFFFFF;
+      --color-card-foreground: #2A2621;
+      --color-popover: #FFFFFF;
+      --color-popover-foreground: #2A2621;
+      --color-primary: #D6BC92;
+      --color-primary-foreground: #2A2114;
+      /* Hors shadcn : texte en couleur d'accent (liens « Modifier », valeurs « 6/10 », retour).
+         En clair, le sable de primary est trop pâle pour du texte (1,7:1). */
+      --color-primary-text: #7A5F38;
+      --color-secondary: #F1EDE6;
+      --color-secondary-foreground: #2A2621;
+      --color-muted: #F1EDE6;
+      --color-muted-foreground: #6B6358;
+      --color-accent: #F2EADC;
+      --color-accent-foreground: #4A3A22;
+      --color-destructive: #AF4A3F;
+      --color-destructive-foreground: #FFFFFF;
+      --color-border: #E7E1D7;
+      --color-input: #E7E1D7;
+      --color-ring: #C8B08A;
+      /* Voile derrière les AlertDialog */
+      --color-overlay: rgba(42, 38, 33, 0.45);
+    }
+
+    @variant dark {
+      --color-background: #1E1C19;
+      --color-foreground: #EBE6DE;
+      --color-card: #272420;
+      --color-card-foreground: #EBE6DE;
+      --color-popover: #272420;
+      --color-popover-foreground: #EBE6DE;
+      --color-primary: #D6BC92;
+      --color-primary-foreground: #2A2114;
+      --color-primary-text: #D6BC92;
+      --color-secondary: #302C27;
+      --color-secondary-foreground: #EBE6DE;
+      --color-muted: #302C27;
+      --color-muted-foreground: #ADA598;
+      --color-accent: #3A3328;
+      --color-accent-foreground: #F0E3CC;
+      --color-destructive: #E08B80;
+      --color-destructive-foreground: #2A1512;
+      --color-border: #39342D;
+      --color-input: #39342D;
+      --color-ring: #96784C;
+      --color-overlay: rgba(0, 0, 0, 0.6);
+    }
+  }
+}
+
+@theme {
+  /* 12 pt partout ; 18 pt pour les dialogues (rounded-dialog) ; pilule pour les puces */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-dialog: 18px;
+
+  /* Inter, chargée avec @expo-google-fonts/inter (Inter_400Regular … Inter_700Bold) */
+  --font-sans: 'Inter_400Regular';
+  --font-medium: 'Inter_500Medium';
+  --font-semibold: 'Inter_600SemiBold';
+  --font-bold: 'Inter_700Bold';
+}
