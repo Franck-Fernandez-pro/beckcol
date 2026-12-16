@@ -10,6 +10,6 @@ Remplace l'ADR 0002. Une Entry porte un `completedAt`, posé quand je touche « 
 
 - `completedAt` n'est jamais effacé : modifier une Completed Entry, même en retirant un élément ou en ajoutant une émotion non réévaluée, la laisse terminée. Pas d'action « Rouvrir ». Terminer à nouveau garde le premier `completedAt`.
 - Une Completed Entry peut avoir des étapes vides : l'interface ne suppose jamais qu'elle est remplie.
-- Le récapitulatif « Il manque encore quelques éléments » liste toutes les étapes vides, mise en question comprise. Seule la Situation reste obligatoire, pour enregistrer l'Entry.
+- Le récapitulatif « Il manque encore quelques éléments » liste toutes les étapes vides de 1 à 5, mise en question comprise. Seule la Situation reste obligatoire, pour enregistrer l'Entry.
 - La sauvegarde automatique du formulaire ne doit jamais écraser `completedAt`.
 - La réévaluation d'une émotion (`after`) n'est toujours écrite qu'au tap « Terminer », jamais au simple pré-remplissage ; sinon toute entrée paraîtrait réévaluée.

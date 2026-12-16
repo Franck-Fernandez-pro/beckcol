@@ -67,5 +67,5 @@ Pensée plus juste formulée après la Questioning, notée avec sa Belief. Elle 
 _Avoid_: alternative thought, rational response, pensée alternative, pensée rationnelle
 
 **Outcome** (« résultat ») :
-Réévaluation de l'Intensity de chaque Emotion déjà notée, une fois la Realistic Thought formulée.
+Réévaluation de l'Intensity de chaque Emotion déjà notée, à l'étape Résultat.
 _Avoid_: result, after, bilan
