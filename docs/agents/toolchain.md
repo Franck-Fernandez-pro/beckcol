@@ -10,6 +10,10 @@ Après un changement d'outillage (dépendances, config ESLint, Prettier, Jest ou
 D=$(mktemp -d) && git clone . "$D" && cd "$D" && npm ci && npm run check
 ```
 
+## Node et lockfile
+
+`.nvmrc` vaut `24` : la CI prend la dernière version de Node 24 et son npm. Avant de toucher aux dépendances, mets le poste au même niveau (`nvm install 24`) : un npm plus ancien produit un `package-lock.json` que `npm ci` refuse en CI (`Missing: … from lock file`).
+
 ## Fichiers générés par Metro
 
 Metro (`npm start`, `npm run ios`) génère `uniwind-types.d.ts` et réécrit `node_modules/uniwind/uniwind.css`.
