@@ -55,6 +55,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "check": "npm run lint && npm run typecheck && npm test",
     "prepare": "husky"
   },
   "private": true,
