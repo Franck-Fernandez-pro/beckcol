@@ -1,0 +1,125 @@
+/*
+ * BeckCol — feuille de style Uniwind (Tailwind v4).
+ * Tokens issus de design/tokens/global.css (direction « Sable ») : en cas de
+ * modification, garder les mêmes valeurs dans les deux fichiers (vérifié par
+ * src/__tests__/tokens.test.ts). Uniwind exige que light et dark déclarent
+ * exactement le même ensemble de variables.
+ *
+ * L'app suit le réglage système (clair / sombre) : aucun sélecteur de thème.
+ */
+
+@import 'tailwindcss';
+@import 'uniwind';
+@import 'tw-animate-css';
+
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: #f9f7f3;
+      --color-foreground: #2a2621;
+      --color-card: #ffffff;
+      --color-card-foreground: #2a2621;
+      --color-popover: #ffffff;
+      --color-popover-foreground: #2a2621;
+      --color-primary: #d6bc92;
+      --color-primary-foreground: #2a2114;
+      /* Hors shadcn : texte en couleur d'accent (liens « Modifier », valeurs « 6/10 », retour).
+         En clair, le sable de primary est trop pâle pour du texte (1,7:1). */
+      --color-primary-text: #7a5f38;
+      --color-secondary: #f1ede6;
+      --color-secondary-foreground: #2a2621;
+      --color-muted: #f1ede6;
+      --color-muted-foreground: #6b6358;
+      --color-accent: #f2eadc;
+      --color-accent-foreground: #4a3a22;
+      --color-destructive: #af4a3f;
+      --color-destructive-foreground: #ffffff;
+      --color-border: #e7e1d7;
+      --color-input: #e7e1d7;
+      --color-ring: #c8b08a;
+      /* Voile derrière les AlertDialog */
+      --color-overlay: rgba(42, 38, 33, 0.45);
+    }
+
+    @variant dark {
+      --color-background: #1e1c19;
+      --color-foreground: #ebe6de;
+      --color-card: #272420;
+      --color-card-foreground: #ebe6de;
+      --color-popover: #272420;
+      --color-popover-foreground: #ebe6de;
+      --color-primary: #d6bc92;
+      --color-primary-foreground: #2a2114;
+      --color-primary-text: #d6bc92;
+      --color-secondary: #302c27;
+      --color-secondary-foreground: #ebe6de;
+      --color-muted: #302c27;
+      --color-muted-foreground: #ada598;
+      --color-accent: #3a3328;
+      --color-accent-foreground: #f0e3cc;
+      --color-destructive: #e08b80;
+      --color-destructive-foreground: #2a1512;
+      --color-border: #39342d;
+      --color-input: #39342d;
+      --color-ring: #96784c;
+      --color-overlay: rgba(0, 0, 0, 0.6);
+    }
+  }
+}
+
+@theme {
+  /* 12 pt partout ; 18 pt pour les dialogues (rounded-dialog) ; pilule pour les puces */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-dialog: 18px;
+
+  /* Inter, chargée avec @expo-google-fonts/inter (Inter_400Regular … Inter_700Bold) */
+  --font-sans: 'Inter_400Regular';
+  --font-medium: 'Inter_500Medium';
+  --font-semibold: 'Inter_600SemiBold';
+  --font-bold: 'Inter_700Bold';
+}
+
+/*
+ * Échelle typographique (design/DESIGN.md › Typographie), en classes utilitaires :
+ * text-large-title, text-title-1, text-value, text-title-2, text-title-3,
+ * text-body, text-subheadline, text-footnote, text-caption.
+ * La graisse se choisit avec font-medium / font-semibold / font-bold (familles Inter).
+ * Interlettrage en pt : React Native n'accepte pas les em (-0.025em × taille).
+ * Dynamic Type : React Native met à l'échelle taille et interligne (allowFontScaling).
+ */
+@theme {
+  --text-large-title: 34px;
+  --text-large-title--line-height: 41px;
+  --text-large-title--letter-spacing: -0.85px;
+
+  --text-title-1: 28px;
+  --text-title-1--line-height: 34px;
+  --text-title-1--letter-spacing: -0.7px;
+
+  --text-value: 28px;
+  --text-value--line-height: 32px;
+
+  --text-title-2: 22px;
+  --text-title-2--line-height: 28px;
+
+  --text-title-3: 19px;
+  --text-title-3--line-height: 25px;
+
+  --text-body: 17px;
+  --text-body--line-height: 24px;
+
+  --text-subheadline: 15px;
+  --text-subheadline--line-height: 21px;
+
+  --text-footnote: 14px;
+  --text-footnote--line-height: 18px;
+
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
+
+  --spacing-hairline: hairlineWidth();
+}

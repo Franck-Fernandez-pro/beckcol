@@ -1,0 +1,12 @@
+# Sources de vérité du design : ne pas reformater
+design/
+
+# Généré
+android/
+ios/
+coverage/
+dist/
+.expo/
+expo-env.d.ts
+uniwind-types.d.ts
+package-lock.json
