@@ -1,6 +1,9 @@
 import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
 import { useCSSVariable, useUniwind } from 'uniwind';
 
+type ColorName = keyof Theme['colors'];
+type FontName = keyof Theme['fonts'];
+
 /**
  * Thème de navigation (en-têtes, fond des écrans) aligné sur les tokens de global.css.
  * Chaque couleur et chaque police est lue dans une variable CSS : aucune valeur en dur.
@@ -23,57 +26,38 @@ export const NAV_THEME = {
     heavy: '--font-bold',
   },
 } as const satisfies {
-  colors: Record<keyof Theme['colors'], `--color-${string}`>;
-  fonts: Record<keyof Theme['fonts'], `--font-${string}`>;
+  colors: Record<ColorName, `--color-${string}`>;
+  fonts: Record<FontName, `--font-${string}`>;
 };
 
-const { colors, fonts } = NAV_THEME;
+const COLOR_NAMES = Object.keys(NAV_THEME.colors) as ColorName[];
+const FONT_NAMES = Object.keys(NAV_THEME.fonts) as FontName[];
+const VARIABLES: string[] = [
+  ...COLOR_NAMES.map((name) => NAV_THEME.colors[name]),
+  ...FONT_NAMES.map((name) => NAV_THEME.fonts[name]),
+];
 
 export function useNavTheme(): Theme {
   const { theme } = useUniwind();
+  const values = useCSSVariable(VARIABLES);
   const base = theme === 'dark' ? DarkTheme : DefaultTheme;
-  const [primary, background, card, text, border, notification, regular, medium, bold, heavy] =
-    useCSSVariable([
-      colors.primary,
-      colors.background,
-      colors.card,
-      colors.text,
-      colors.border,
-      colors.notification,
-      fonts.regular,
-      fonts.medium,
-      fonts.bold,
-      fonts.heavy,
-    ]);
 
-  return {
-    ...base,
-    colors: {
-      primary: asString(primary) ?? base.colors.primary,
-      background: asString(background) ?? base.colors.background,
-      card: asString(card) ?? base.colors.card,
-      text: asString(text) ?? base.colors.text,
-      border: asString(border) ?? base.colors.border,
-      notification: asString(notification) ?? base.colors.notification,
-    },
-    // La famille porte la graisse (Inter_700Bold…) : fontWeight reste 'normal' pour éviter le gras synthétique.
-    fonts: {
-      regular: fontStyle(regular, base.fonts.regular),
-      medium: fontStyle(medium, base.fonts.medium),
-      bold: fontStyle(bold, base.fonts.bold),
-      heavy: fontStyle(heavy, base.fonts.heavy),
-    },
-  };
+  const colors = { ...base.colors };
+  COLOR_NAMES.forEach((name, index) => {
+    colors[name] = unquote(values[index]) ?? base.colors[name];
+  });
+
+  // La famille porte la graisse (Inter_700Bold…) : fontWeight reste 'normal' pour éviter le gras synthétique.
+  const fonts = { ...base.fonts };
+  FONT_NAMES.forEach((name, index) => {
+    const fontFamily = unquote(values[COLOR_NAMES.length + index]);
+    if (fontFamily) fonts[name] = { fontFamily, fontWeight: 'normal' };
+  });
+
+  return { ...base, colors, fonts };
 }
 
-function asString(value: string | number | undefined): string | undefined {
+/** Valeur texte d'une variable CSS, sans les guillemets éventuels ('Inter_400Regular'). */
+function unquote(value: string | number | undefined): string | undefined {
   return typeof value === 'string' ? value.replace(/^['"]|['"]$/g, '') : undefined;
-}
-
-function fontStyle(
-  value: string | number | undefined,
-  fallback: Theme['fonts']['regular']
-): Theme['fonts']['regular'] {
-  const fontFamily = asString(value);
-  return fontFamily ? { fontFamily, fontWeight: 'normal' } : fallback;
 }

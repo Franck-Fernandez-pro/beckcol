@@ -12,9 +12,7 @@ export default function DemoScreen() {
       className="flex-1 bg-background"
       contentContainerClassName="gap-7 px-4 py-6"
       contentInsetAdjustmentBehavior="automatic">
-      <Text role="heading" className="font-bold text-large-title">
-        BeckCol
-      </Text>
+      <Text variant="h1">BeckCol</Text>
       <Text>
         Les cinq colonnes de Beck, au calme. Le thème suit le réglage clair ou sombre de ton iPhone.
       </Text>

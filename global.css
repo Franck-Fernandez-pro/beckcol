@@ -88,6 +88,7 @@
  * text-large-title, text-title-1, text-value, text-title-2, text-title-3,
  * text-body, text-subheadline, text-footnote, text-caption.
  * La graisse se choisit avec font-medium / font-semibold / font-bold (familles Inter).
+ * Valeurs mises en avant (6/10, 85 %) : text-value font-semibold tabular-nums.
  * Interlettrage en pt : React Native n'accepte pas les em (-0.025em × taille).
  * Dynamic Type : React Native met à l'échelle taille et interligne (allowFontScaling).
  */

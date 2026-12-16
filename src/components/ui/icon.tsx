@@ -33,9 +33,9 @@ const StyledIcon = withUniwind(IconImpl, {
  * @example
  * ```tsx
  * import { ArrowRight } from 'lucide-react-native';
- * import { Icon } from '@/registry/uniwind/registry/components/ui/icon';
+ * import { Icon } from '@/components/ui/icon';
  *
- * <Icon as={ArrowRight} className="text-red-500 size-4" />
+ * <Icon as={ArrowRight} className="size-4 text-primary-text" />
  * ```
  *
  * @param {LucideIcon} as - The Lucide icon component to render.

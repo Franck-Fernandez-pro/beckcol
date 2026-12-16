@@ -54,3 +54,20 @@ describe('global.css du projet', () => {
     expect(theme(project)).toMatchObject(theme(design));
   });
 });
+
+describe('écran de lancement (app.json)', () => {
+  const plugins: unknown[] = JSON.parse(readFileSync(join(ROOT, 'app.json'), 'utf8')).expo.plugins;
+  const splash = plugins.find(
+    (plugin): plugin is [string, { backgroundColor: string; dark: { backgroundColor: string } }] =>
+      Array.isArray(plugin) && plugin[0] === 'expo-splash-screen'
+  )?.[1];
+
+  it('a le fond background du design en clair et en sombre', () => {
+    expect(normalize(splash?.backgroundColor ?? '')).toBe(
+      variant(design, 'light')['--color-background']
+    );
+    expect(normalize(splash?.dark.backgroundColor ?? '')).toBe(
+      variant(design, 'dark')['--color-background']
+    );
+  });
+});

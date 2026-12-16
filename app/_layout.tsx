@@ -8,14 +8,29 @@ import {
   useFonts,
 } from '@expo-google-fonts/inter';
 import { PortalHost } from '@rn-primitives/portal';
-import { Stack, ThemeProvider } from 'expo-router';
+import { Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { View } from 'react-native';
 
+import { Button } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
 import { useNavTheme } from '@/lib/theme';
 
-export { ErrorBoundary } from 'expo-router';
+// Remplace l'écran d'erreur d'expo-router (en anglais, couleurs en dur).
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return (
+    <View className="flex-1 items-center justify-center gap-5 bg-background px-5">
+      <Text variant="h4" className="text-center">
+        Quelque chose s’est mal passé
+      </Text>
+      <Button onPress={retry}>
+        <Text>Réessayer</Text>
+      </Button>
+    </View>
+  );
+}
 
 // L'écran de lancement reste affiché jusqu'au chargement des polices Inter.
 SplashScreen.preventAutoHideAsync();
