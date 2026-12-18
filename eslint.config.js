@@ -42,6 +42,10 @@ const designRules = [
     message: 'Couleur en dur : className avec un token, ou useCSSVariable.',
   },
   {
+    selector: 'Property[key.name=/[Rr]adius$/] > Literal',
+    message: 'Rayon en dur : rounded-lg (token --radius).',
+  },
+  {
     selector:
       'JSXAttribute[name.name="allowFontScaling"] > JSXExpressionContainer > Literal[raw="false"]',
     message: 'Dynamic Type : le texte suit la taille choisie dans les réglages.',
@@ -73,7 +77,27 @@ module.exports = defineConfig([
     rules: { 'no-restricted-syntax': ['error', ...designRules] },
   },
   {
+    files: ['app/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}'],
+    ignores: ['src/components/ui/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-native',
+              importNames: ['TextInput'],
+              message: 'Champ de saisie : Input ou Textarea de @/components/ui.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: [
+      '.claude/*',
+      '.expo/*',
       'android/*',
       'coverage/*',
       'design/*',

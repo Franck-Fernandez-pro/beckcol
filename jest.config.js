@@ -22,5 +22,5 @@ module.exports = {
     // global.css est compilé par Uniwind dans Metro ; Jest l'ignore.
     '\\.css$': '<rootDir>/jest/style-mock.js',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/ios/', '/android/'],
+  testPathIgnorePatterns: ['/node_modules/', '/ios/', '/android/', '<rootDir>/.claude/'],
 };

@@ -12,4 +12,16 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
+## `ready-for-agent` carries its test seams
+
+A ticket labelled `ready-for-agent` has a « Seams de test » section, so the `tdd` skill starts from seams the human has already validated. One seam per line: the public interface under test, what it catches, what it misses.
+
+```markdown
+## Seams de test
+
+- **`missingItems(entry)`** : attrape un oubli d'étape ou un mauvais ordre ; rate le rendu du récapitulatif.
+```
+
+Every skill that applies the label writes this section: `to-tickets` in each ticket it publishes, `triage` in the agent brief.
+
 Edit the "Label in our tracker" column to match whatever vocabulary you actually use.

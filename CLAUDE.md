@@ -6,7 +6,7 @@ Issues live in GitHub Issues for Franck-Fernandez-pro/beckcol, via the `gh` CLI.
 
 ### Triage labels
 
-Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. A `ready-for-agent` ticket carries its test seams. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
@@ -22,14 +22,6 @@ Le design de l'app est dans `design/`. Lis `design/DESIGN.md` avant toute tâche
 - `design/reference-html/` : source HTML des maquettes, pour retrouver une valeur exacte (marge, taille, rayon). Ne pas porter ce HTML tel quel.
 
 Priorité en cas de désaccord : pour le domaine (termes, statut d'une entrée, modèle de données, noms de champs), `GLOSSARY.md` et `docs/adr/` font foi ; pour l'interface, `design/` fait foi.
-
-Règles :
-
-- Interface en français, vocabulaire de DESIGN.md.
-- Texte d'accent sur le fond : primary-text.
-- Zones tactiles ≥ 44 pt, actions principales en bas, safe areas respectées, Dynamic Type supporté.
-- Sauvegarde automatique de chaque champ.
-- Composants React Native Reusables ; slider et sélecteur de date natifs iOS.
 
 ## Commentaires
 
