@@ -15,6 +15,7 @@ module.exports = {
       ? pattern.replace('/node_modules/(?!(', `/node_modules/(?!(${ESM_PACKAGES.join('|')}|`)
       : pattern
   ),
+  setupFiles: ['<rootDir>/jest/setup.js'],
   moduleNameMapper: {
     // global.css est compilé par Uniwind dans Metro ; Jest l'ignore.
     '\\.css$': '<rootDir>/jest/style-mock.js',

@@ -56,6 +56,7 @@ export default function RootLayout() {
       <StatusBar style="auto" />
       <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="entry/[id]/edit" options={{ headerShown: false }} />
       </Stack>
       <PortalHost />
     </ThemeProvider>
