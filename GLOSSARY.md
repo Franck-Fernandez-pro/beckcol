@@ -2,7 +2,7 @@
 
 Outil personnel de restructuration cognitive (TCC) : noter sur le moment une situation qui a déclenché une émotion, puis discuter ses pensées automatiques selon les cinq colonnes de Beck, et relire ses entrées plus tard.
 
-Termes canoniques en anglais (ceux du code), libellé de l'interface entre « ».
+Termes canoniques en anglais (ceux du code), libellé de l'interface entre « ». Les listes _Avoid_ visent le vocabulaire (textes de l'interface, noms de modules et de fonctions) ; les noms de types et de champs fixés par le modèle de données du PRD (`Thought`, `after`…) restent tels quels.
 
 ## Language
 
