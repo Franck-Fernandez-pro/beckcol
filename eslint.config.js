@@ -43,7 +43,7 @@ const designRules = [
   },
   {
     selector: 'Property[key.name=/[Rr]adius$/] > Literal',
-    message: 'Rayon en dur : rounded-lg (token --radius).',
+    message: 'Rayon en dur : classe rounded-* (tokens --radius-* de global.css).',
   },
   {
     selector:
@@ -87,6 +87,7 @@ module.exports = defineConfig([
             {
               name: 'react-native',
               importNames: ['TextInput'],
+              allowTypeImports: true,
               message: 'Champ de saisie : Input ou Textarea de @/components/ui.',
             },
           ],
