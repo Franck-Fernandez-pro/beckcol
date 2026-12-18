@@ -2,7 +2,11 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { TextInput } from 'react-native';
 
-/** Champ d'une ligne : hauteur minimale 44 pt, bordure ring au focus. */
+/**
+ * Champ d'une ligne : hauteur minimale 44 pt, bordure ring au focus.
+ * Taille de police seule, sans interligne (pas de text-body ni leading-*) : sur iOS, un
+ * interligne fait descendre le texte saisi ou passer à la ligne une valeur longue.
+ */
 function Input({ className, ...props }: React.ComponentProps<typeof TextInput>) {
   return (
     <TextInput
