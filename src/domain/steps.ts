@@ -20,7 +20,6 @@ type StepContent = Pick<
   'situation' | 'automaticThoughts' | 'emotions' | 'questioning' | 'realisticThoughts'
 >;
 
-/** Règle « Étape vide » (design/DESIGN.md) : renvoie vrai si l'étape est renseignée. */
 export function isStepFilled(entry: StepContent, step: Step): boolean {
   switch (step) {
     case 'situation':

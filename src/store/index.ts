@@ -5,7 +5,6 @@ import { SEED_ENTRIES } from '@/domain/fixtures';
 
 import { createEntryStore, seedIfEmpty } from './entry-store';
 
-// kv-store est synchrone : le store est hydraté dès sa création, avant le premier rendu.
 const kvStorage: StateStorage = {
   getItem: (key) => Storage.getItemSync(key),
   setItem: (key, value) => Storage.setItemSync(key, value),
@@ -16,8 +15,7 @@ const kvStorage: StateStorage = {
 
 export const useEntryStore = createEntryStore(kvStorage);
 
-// Données d'exemple pour comparer le rendu aux captures. `process.env.EXPO_PUBLIC_*` est
-// remplacé à la compilation, et `__DEV__` vaut false en production : jamais actif en release.
+// __DEV__ vaut false en release : le seed ne peut jamais y être actif.
 if (__DEV__ && process.env.EXPO_PUBLIC_SEED === '1') {
   seedIfEmpty(useEntryStore, SEED_ENTRIES);
 }

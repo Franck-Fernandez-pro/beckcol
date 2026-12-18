@@ -1,6 +1,5 @@
 import type { Step } from '@/domain/steps';
 
-/** Titres et consignes des étapes (design/DESIGN.md › Formulaire). */
 export const STEP_COPY: Record<Step, { title: string; instruction: string }> = {
   situation: {
     title: 'Situation',

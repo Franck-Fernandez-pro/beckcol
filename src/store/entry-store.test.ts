@@ -63,7 +63,6 @@ describe('upsertEntry', () => {
   it('conserve completedAt s’il existe déjà (ADR 0003)', () => {
     const store = createEntryStore(memoryStorage());
     store.getState().upsertEntry(input(completedEntry));
-    // La sauvegarde automatique du formulaire ne porte pas completedAt.
     store.getState().upsertEntry({ ...input(completedEntry), completedAt: undefined });
 
     expect(selectEntryById(completedEntry.id)(store.getState())?.completedAt).toBe(

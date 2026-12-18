@@ -2,7 +2,6 @@ import type { Entry } from './entry';
 
 const MAX_LENGTH = 40;
 
-/** Titre saisi, sinon début de la situation (~40 caractères, coupé au dernier mot entier, + « … »). */
 export function displayTitle(entry: Pick<Entry, 'title' | 'situation'>): string {
   const title = entry.title?.trim();
   if (title) return title;

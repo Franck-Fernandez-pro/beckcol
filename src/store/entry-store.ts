@@ -8,11 +8,9 @@ export const STORE_KEY = 'beckcol-entries';
 
 type EntryState = { entries: Entry[] };
 
-/** Ce que la sauvegarde automatique fournit : les horodatages sont gérés par le store. */
 export type EntryInput = Omit<Entry, 'createdAt' | 'updatedAt'>;
 
 type EntryActions = {
-  /** Crée ou met à jour. `createdAt` est posé une fois ; `completedAt` n'est jamais écrasé (ADR 0003). */
   upsertEntry: (input: EntryInput) => void;
   deleteEntry: (id: string) => void;
 };
@@ -26,7 +24,6 @@ export type EntryStore = UseBoundStore<
   }
 >;
 
-/** Migration des données persistées (ADR 0001) : identité en v1, point d'entrée des futures versions. */
 export function migrateEntryState(persisted: unknown, _version: number): EntryState {
   return persisted as EntryState;
 }
@@ -69,7 +66,6 @@ export function createEntryStore(storage: StateStorage): EntryStore {
 export const selectEntryById = (id: string) => (state: EntryState) =>
   state.entries.find((e) => e.id === id);
 
-/** Charge les entrées d'exemple si, et seulement si, le store hydraté est vide. */
 export function seedIfEmpty(store: EntryStore, entries: Entry[]): void {
   const seed = () => {
     if (store.getState().entries.length === 0) store.setState({ entries });

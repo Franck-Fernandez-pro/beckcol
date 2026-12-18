@@ -15,7 +15,6 @@ export function SituationStep() {
   const { control } = useFormContext<FormValues>();
   const situation = useWatch({ control, name: 'situation' });
   const accent = useCSSVariable('--color-primary-text');
-  // « Jamais dans le futur » : le maximum est fixé à l'ouverture de l'écran.
   const now = useMemo(() => new Date(), []);
 
   return (

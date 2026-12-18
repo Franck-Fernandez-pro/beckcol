@@ -18,7 +18,6 @@ export default function Home() {
   const entries = useEntryStore((state) => state.entries);
   const { drafts, completed } = useMemo(() => groupEntries(entries), [entries]);
 
-  // Provisoire : ouvre le wizard (remplacé par le Détail dans l'issue « Écran Détail »).
   const open = (id: string) => router.push(`/entry/${id}/edit/situation`);
 
   return (

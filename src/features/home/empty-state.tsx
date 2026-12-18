@@ -4,7 +4,6 @@ import { useCSSVariable } from 'uniwind';
 
 import { Text } from '@/components/ui/text';
 
-// Cinq colonnes de hauteurs inégales, la quatrième en primary (design/reference-html/Home-vide).
 const BARS = [
   { x: 6, y: 44, height: 34 },
   { x: 23, y: 26, height: 52 },

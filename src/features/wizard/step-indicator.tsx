@@ -13,7 +13,6 @@ type StepIndicatorProps = {
   onSelect: (step: Step) => void;
 };
 
-/** Six pastilles : courante (primary), remplie (accent + ✓), vide (cercle bordé). */
 export function StepIndicator({ current, filled, disabled, onSelect }: StepIndicatorProps) {
   return (
     <View className="flex-1 flex-row items-center justify-center gap-1">
@@ -21,7 +20,6 @@ export function StepIndicator({ current, filled, disabled, onSelect }: StepIndic
         const isCurrent = step === current;
         const isFilled = !isCurrent && filled[step];
         return (
-          // Zone tactile de 44 pt de haut autour de la pastille de 26 pt ; se resserre sur un écran étroit.
           <Pressable
             key={step}
             role="button"

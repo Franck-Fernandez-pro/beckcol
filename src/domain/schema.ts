@@ -13,7 +13,6 @@ const emotionSchema = z.object({
   after: z.number().int().min(0).max(10).optional(),
 });
 
-/** Valide la forme d'une Entry (pas son statut ni sa complétude : seule la Situation compte pour enregistrer). */
 export const entrySchema = z.object({
   id: z.string(),
   title: z.string().optional(),

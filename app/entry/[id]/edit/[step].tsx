@@ -6,7 +6,6 @@ import { WizardScreen } from '@/features/wizard/wizard-screen';
 
 export default function StepRoute() {
   const params = useLocalSearchParams<{ id: string; step: string }>();
-  // Un slug inconnu retombe sur la Situation.
   const step: Step = isStep(params.step) ? params.step : 'situation';
 
   return (

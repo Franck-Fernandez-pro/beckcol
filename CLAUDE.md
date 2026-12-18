@@ -31,6 +31,10 @@ Règles :
 - Sauvegarde automatique de chaque champ.
 - Composants React Native Reusables ; slider et sélecteur de date natifs iOS.
 
+## Commentaires
+
+Le code s'explique par ses noms et ses tests. Un commentaire est l'exception : il porte un pourquoi que le code ne peut pas dire (contournement d'un typage ou d'un bug de bibliothèque, piège de plateforme, contrainte externe), en une ligne. Les directives d'outils (`eslint-disable`, `@type`, `global`) restent.
+
 ## Outillage
 
 Vérifie avec `npm run check`. Changement d'outillage ou de thème, écart entre CI et local : `docs/agents/toolchain.md`.

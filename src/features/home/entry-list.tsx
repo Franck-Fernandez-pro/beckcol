@@ -15,7 +15,6 @@ type EntrySectionProps = {
   onOpen: (entry: Entry) => void;
 };
 
-/** Section de la Home (« À terminer », « Terminées ») ; masquée quand elle est vide. */
 export function EntrySection({ title, entries, onOpen }: EntrySectionProps) {
   if (entries.length === 0) return null;
   return (

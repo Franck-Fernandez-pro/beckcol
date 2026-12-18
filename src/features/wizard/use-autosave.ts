@@ -8,12 +8,6 @@ import type { FormValues } from './form';
 
 const DELAY_MS = 500;
 
-/**
- * Sauvegarde automatique : à chaque modification, écrit dans le store après un court délai,
- * seulement si la situation (trimmée) est non vide. Écrit aussi sans attendre quand l'écran
- * se ferme ou que l'app passe en arrière-plan, pour ne rien perdre. Renvoie `flush` pour écrire
- * avant que l'écran ne se retire (Home affiche alors déjà l'entrée).
- */
 export function useAutosave(form: UseFormReturn<FormValues>, delay = DELAY_MS) {
   const flushRef = useRef<() => void>(() => {});
 

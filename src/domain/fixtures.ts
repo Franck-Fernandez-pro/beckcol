@@ -4,7 +4,6 @@ import type { Entry } from './entry';
 const local = (month: number, day: number, hour: number, minute: number) =>
   new Date(2026, month, day, hour, minute).toISOString();
 
-/** Données d'exemple de design/DESIGN.md (§ Données d'exemple), pour les tests et le seed de dev. */
 export const CUSTOM_EMOTIONS = ['Solitude', 'Impuissance'];
 
 export const completedEntry: Entry = {

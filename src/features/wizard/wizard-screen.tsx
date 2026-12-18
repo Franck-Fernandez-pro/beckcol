@@ -16,11 +16,6 @@ import { STEP_COPY } from './steps-copy';
 
 type WizardScreenProps = { id: string; step: Step; children?: ReactNode };
 
-/**
- * Cadre commun des six étapes : en-tête (✕ + indicateur), titre, contenu défilant et barre du
- * bas. La pile du wizard contient toujours les étapes 1 … N : le geste de retour ramène donc à
- * l'étape N − 1, et à l'étape 1 il quitte le formulaire comme ✕.
- */
 export function WizardScreen({ id, step, children }: WizardScreenProps) {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
@@ -38,7 +33,6 @@ export function WizardScreen({ id, step, children }: WizardScreenProps) {
 
   const stackIsConsistent = () => navigation.getState()?.routes.length === index + 1;
 
-  // Arrivée directe sur une étape N > 1 (lien, « Reprendre ») : reconstruit la pile 1 … N.
   useEffect(() => {
     if (!stackIsConsistent()) rebuildStack(index);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -60,7 +54,6 @@ export function WizardScreen({ id, step, children }: WizardScreenProps) {
     else rebuildStack(to);
   }
 
-  // ✕ : ferme tout le wizard (l'écran d'origine reste dessous) ; l'écriture est faite à la fermeture.
   const close = () => navigation.getParent()?.goBack();
 
   const copy = STEP_COPY[step];
@@ -78,7 +71,6 @@ export function WizardScreen({ id, step, children }: WizardScreenProps) {
           <Icon as={XIcon} className="size-6 text-foreground" />
         </Pressable>
         <StepIndicator current={step} filled={filled} disabled={!situationFilled} onSelect={goTo} />
-        {/* Équilibre le ✕ pour centrer l'indicateur. */}
         <View className="size-11" />
       </View>
 
@@ -87,8 +79,6 @@ export function WizardScreen({ id, step, children }: WizardScreenProps) {
         contentContainerClassName="grow"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive">
-        {/* Toucher en dehors d'un champ lui retire le focus (et ferme le clavier). Le ScrollView
-            seul ne le fait que si le clavier logiciel est affiché, et pas sous le contenu. */}
         <Pressable
           accessible={false}
           onPress={Keyboard.dismiss}

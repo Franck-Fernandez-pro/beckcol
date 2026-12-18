@@ -2,7 +2,6 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { TextInput } from 'react-native';
 
-/** Zone de saisie multiligne : bordure ring au focus, grandit avec Dynamic Type. */
 function Textarea({
   className,
   multiline = true,
