@@ -51,7 +51,7 @@
   },
   "scripts": {
     "start": "expo start --dev-client",
-    "ios": "expo run:ios",
+    "ios": "LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 expo run:ios",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
@@ -59,6 +59,9 @@
     "prepare": "husky"
   },
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
       "eslint --fix",

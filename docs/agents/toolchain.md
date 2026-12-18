@@ -12,7 +12,13 @@ D=$(mktemp -d) && git clone . "$D" && cd "$D" && npm ci && npm run check
 
 ## Node et lockfile
 
-`.nvmrc` vaut `24` : la CI prend la dernière version de Node 24 et son npm. Avant de toucher aux dépendances, mets le poste au même niveau (`nvm install 24`) : un npm plus ancien produit un `package-lock.json` que `npm ci` refuse en CI (`Missing: … from lock file`).
+`.nvmrc` vaut `26` : la CI prend la dernière version de Node 26 et son npm. `package.json` déclare `engines.node` et `.npmrc` active `engine-strict` : npm refuse de tourner avec une autre version de Node, car un autre npm produit un `package-lock.json` que `npm ci` refuse en CI (`Missing: … from lock file`). Lance `nvm use` avant toute commande npm.
+
+Pour changer de version de Node, mets à jour ensemble `.nvmrc`, `engines.node` et le lockfile (`npm install` sans supprimer `package-lock.json`, pour garder les versions résolues), puis vérifie dans un clone propre.
+
+## Nouveau module natif
+
+Un paquet avec du code natif (plugin dans `app.json`, ou `npx expo install` qui le signale) n'existe pas dans le binaire déjà installé sur le simulateur : Metro seul ne suffit pas. Reconstruis avec `npm run ios`, qui relance `pod install` (le script fixe `LANG`, sans quoi CocoaPods plante). Si plusieurs simulateurs tournent, passe `-- --device <nom ou UDID>`.
 
 ## Fichiers générés par Metro
 
