@@ -3,7 +3,7 @@ import { randomUUID } from 'expo-crypto';
 import { PlusIcon, Trash2Icon } from 'lucide-react-native';
 import { useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { Pressable, TextInput, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Pressable as GesturePressable } from 'react-native-gesture-handler';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { withUniwind } from 'uniwind';
@@ -75,46 +75,49 @@ export function ThoughtList({ name, title }: ThoughtListProps) {
           <Text role="heading" className="px-1 text-caption font-semibold text-muted-foreground">
             {title} · {fields.length}
           </Text>
-          {fields.map((field, index) => (
-            <Swipeable
-              key={field.key}
-              containerStyle={{ borderRadius: 12 }}
-              friction={2}
-              rightThreshold={46}
-              renderRightActions={() => <DeleteAction onPress={() => remove(index)} />}>
-              <Card className="gap-0.5 px-3.5 pb-1 pt-3">
-                <Controller
-                  control={control}
-                  name={`${name}.${index}.text`}
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <ThoughtText
-                      value={value}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                      onDelete={() => remove(index)}
+          {fields.map((field, index) => {
+            const onDelete = () => remove(index);
+            return (
+              <View key={field.key} className="overflow-hidden rounded-lg">
+                <Swipeable
+                  friction={2}
+                  rightThreshold={46}
+                  renderRightActions={() => <DeleteAction onPress={onDelete} />}>
+                  <Card className="gap-0.5 px-3.5 pb-1 pt-3">
+                    <Controller
+                      control={control}
+                      name={`${name}.${index}.text`}
+                      render={({ field: { value, onChange, onBlur } }) => (
+                        <ThoughtText
+                          value={value}
+                          onChange={onChange}
+                          onBlur={onBlur}
+                          onDelete={onDelete}
+                        />
+                      )}
                     />
-                  )}
-                />
-                <Controller
-                  control={control}
-                  name={`${name}.${index}.belief`}
-                  render={({ field: { value, onChange } }) => (
-                    <View className="flex-row items-center gap-2.5">
-                      <Text className="text-caption text-muted-foreground">Conviction</Text>
-                      <BeliefSlider
-                        accessibilityLabel="Conviction"
-                        value={value}
-                        onChange={onChange}
-                      />
-                      <Text className="min-w-11 text-right text-subheadline font-semibold tabular-nums">
-                        {value} %
-                      </Text>
-                    </View>
-                  )}
-                />
-              </Card>
-            </Swipeable>
-          ))}
+                    <Controller
+                      control={control}
+                      name={`${name}.${index}.belief`}
+                      render={({ field: { value, onChange } }) => (
+                        <View className="flex-row items-center gap-2.5">
+                          <Text className="text-caption text-muted-foreground">Conviction</Text>
+                          <BeliefSlider
+                            accessibilityLabel="Conviction"
+                            value={value}
+                            onChange={onChange}
+                          />
+                          <Text className="min-w-11 text-right text-subheadline font-semibold tabular-nums">
+                            {value} %
+                          </Text>
+                        </View>
+                      )}
+                    />
+                  </Card>
+                </Swipeable>
+              </View>
+            );
+          })}
           <Text className="px-1 text-caption text-muted-foreground">
             Touche un texte pour le modifier, glisse vers la gauche pour supprimer.
           </Text>
@@ -137,10 +140,9 @@ function ThoughtText({ value, onChange, onBlur, onDelete }: ThoughtTextProps) {
 
   if (editing) {
     return (
-      <TextInput
+      <Textarea
         accessibilityLabel="Pensée"
-        className="p-0 font-sans text-body text-foreground"
-        multiline
+        className="min-h-0 rounded-none border-0 bg-transparent p-0"
         scrollEnabled={false}
         autoFocus
         value={value}
