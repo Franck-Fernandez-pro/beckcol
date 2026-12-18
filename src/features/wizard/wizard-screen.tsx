@@ -84,17 +84,24 @@ export function WizardScreen({ id, step, children }: WizardScreenProps) {
 
       <ScrollView
         className="flex-1"
-        contentContainerClassName="gap-5 px-5 pb-6 pt-2"
+        contentContainerClassName="grow"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive">
-        <View className="gap-2">
-          <Text className="text-footnote font-medium text-muted-foreground">
-            Étape {index + 1} sur 6
-          </Text>
-          <Text variant="h2">{copy.title}</Text>
-          <Text variant="muted">{copy.instruction}</Text>
-        </View>
-        {children ?? <Text variant="muted">Cette étape arrive bientôt.</Text>}
+        {/* Toucher en dehors d'un champ lui retire le focus (et ferme le clavier). Le ScrollView
+            seul ne le fait que si le clavier logiciel est affiché, et pas sous le contenu. */}
+        <Pressable
+          accessible={false}
+          onPress={Keyboard.dismiss}
+          className="grow gap-5 px-5 pb-6 pt-2">
+          <View className="gap-2">
+            <Text className="text-footnote font-medium text-muted-foreground">
+              Étape {index + 1} sur 6
+            </Text>
+            <Text variant="h2">{copy.title}</Text>
+            <Text variant="muted">{copy.instruction}</Text>
+          </View>
+          {children ?? <Text variant="muted">Cette étape arrive bientôt.</Text>}
+        </Pressable>
       </ScrollView>
 
       <View
