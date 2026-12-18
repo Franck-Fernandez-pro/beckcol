@@ -20,6 +20,12 @@ Pour changer de version de Node, mets à jour ensemble `.nvmrc`, `engines.node` 
 
 Un paquet avec du code natif (plugin dans `app.json`, ou `npx expo install` qui le signale) n'existe pas dans le binaire déjà installé sur le simulateur : Metro seul ne suffit pas. Reconstruis avec `npm run ios`, qui relance `pod install` (le script fixe `LANG`, sans quoi CocoaPods plante). Si plusieurs simulateurs tournent, passe `-- --device <nom ou UDID>`. Préfixe par `EXPO_PUBLIC_SEED=1` pour charger les entrées d'exemple et comparer le rendu aux captures de `design/screens/`.
 
+Pour vérifier une étape sur le simulateur :
+
+- `npm run ios` construit, installe et ouvre l'app, puis rend la main ; il réutilise Metro s'il tourne déjà sur le port 8081.
+- Une étape s'ouvre directement : `xcrun simctl openurl booted beckcol://entry/<id>/edit/<étape>`, avec un id d'étape de `STEPS` (`src/domain/steps.ts`). Entrées d'exemple : `seed-2` est le brouillon, `seed-1` et `seed-3` sont terminées.
+- iOS demande « Open in BeckCol? » à chaque lien : touche « Open ».
+
 ## Fichiers générés par Metro
 
 Metro (`npm start`, `npm run ios`) génère `uniwind-types.d.ts` et réécrit `node_modules/uniwind/uniwind.css`.

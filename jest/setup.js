@@ -1,4 +1,11 @@
 /* global jest */
+// global.css est absent en test : Uniwind ne trouve aucune classe et avertit à chaque rendu.
+const warn = console.warn;
+console.warn = (message, ...rest) => {
+  if (typeof message === 'string' && message.startsWith('Uniwind - ')) return;
+  warn(message, ...rest);
+};
+
 const mockKv = new Map();
 
 jest.mock('expo-sqlite/kv-store', () => ({
