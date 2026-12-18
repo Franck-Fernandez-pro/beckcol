@@ -126,11 +126,6 @@ describe('migrateEntryState', () => {
     const state = { entries: [draftEntry] };
     expect(migrateEntryState(state, 1)).toEqual(state);
   });
-
-  it('repart d’un état vide si les données persistées sont inexploitables', () => {
-    expect(migrateEntryState(undefined, 1)).toEqual({ entries: [] });
-    expect(migrateEntryState({ entries: 'nope' }, 1)).toEqual({ entries: [] });
-  });
 });
 
 describe('seedIfEmpty', () => {

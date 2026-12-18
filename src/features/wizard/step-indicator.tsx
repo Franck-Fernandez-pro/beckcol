@@ -21,7 +21,7 @@ export function StepIndicator({ current, filled, disabled, onSelect }: StepIndic
         const isCurrent = step === current;
         const isFilled = !isCurrent && filled[step];
         return (
-          // Zone tactile de 44 pt autour de la pastille de 26 pt.
+          // Zone tactile de 44 pt de haut autour de la pastille de 26 pt ; se resserre sur un écran étroit.
           <Pressable
             key={step}
             role="button"
@@ -29,7 +29,7 @@ export function StepIndicator({ current, filled, disabled, onSelect }: StepIndic
             accessibilityLabel={`Étape ${index + 1} sur 6`}
             accessibilityState={{ selected: isCurrent, disabled }}
             onPress={() => onSelect(step)}
-            className="size-11 items-center justify-center">
+            className="h-11 max-w-11 min-w-8 flex-1 items-center justify-center">
             <View
               className={cn(
                 'size-[26px] items-center justify-center rounded-full border',

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { Stack, useLocalSearchParams, useNavigation } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { formSchema, initialValues, type FormValues } from '@/features/wizard/form';
@@ -20,7 +20,17 @@ export default function EditLayout() {
     defaultValues,
     mode: 'onChange',
   });
-  useAutosave(form);
+  const flush = useAutosave(form);
+
+  // ✕ comme geste de retour : on écrit avant le retrait de l'écran, pas après l'animation.
+  const navigation = useNavigation();
+  useEffect(() => {
+    // 'beforeRemove' existe sur le navigateur parent mais n'est pas dans le typage générique.
+    const parent = navigation as unknown as {
+      addListener: (event: 'beforeRemove', callback: () => void) => () => void;
+    };
+    return parent.addListener('beforeRemove', flush);
+  }, [navigation, flush]);
 
   return (
     <FormProvider {...form}>

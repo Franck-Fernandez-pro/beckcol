@@ -26,10 +26,9 @@ export type EntryStore = UseBoundStore<
   }
 >;
 
-/** Migration des données persistées (ADR 0001) : identité en v1, état vide si illisible. */
+/** Migration des données persistées (ADR 0001) : identité en v1, point d'entrée des futures versions. */
 export function migrateEntryState(persisted: unknown, _version: number): EntryState {
-  const entries = (persisted as Partial<EntryState> | undefined)?.entries;
-  return Array.isArray(entries) ? { entries } : { entries: [] };
+  return persisted as EntryState;
 }
 
 export function createEntryStore(storage: StateStorage): EntryStore {
