@@ -7,7 +7,7 @@ function Input({ className, ...props }: React.ComponentProps<typeof TextInput>) 
   return (
     <TextInput
       className={cn(
-        'min-h-12 rounded-lg border border-input bg-card px-4 py-0 font-sans text-body text-foreground focus:border-ring',
+        'min-h-12 rounded-lg border border-input bg-card px-4 py-0 font-sans text-body leading-5 text-foreground focus:border-ring',
         props.editable === false && 'opacity-50',
         className
       )}
