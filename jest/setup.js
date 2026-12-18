@@ -16,3 +16,9 @@ jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default
 );
+
+// Gesture Handler réclame le runtime UI de Worklets au chargement ; l'implémentation web de Jest ne l'a pas.
+jest.mock('react-native-worklets', () => ({
+  ...jest.requireActual('react-native-worklets'),
+  getUIRuntimeHolder: () => ({}),
+}));

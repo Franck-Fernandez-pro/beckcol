@@ -15,7 +15,9 @@ module.exports = {
       ? pattern.replace('/node_modules/(?!(', `/node_modules/(?!(${ESM_PACKAGES.join('|')}|`)
       : pattern
   ),
-  setupFiles: ['<rootDir>/jest/setup.js'],
+  // Reanimated et Worklets chargent leur implémentation web en test, sans module natif.
+  resolver: 'react-native-reanimated/jest/resolver',
+  setupFiles: ['react-native-gesture-handler/jestSetup.js', '<rootDir>/jest/setup.js'],
   moduleNameMapper: {
     // global.css est compilé par Uniwind dans Metro ; Jest l'ignore.
     '\\.css$': '<rootDir>/jest/style-mock.js',

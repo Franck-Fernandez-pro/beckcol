@@ -1,8 +1,15 @@
 import { useLocalSearchParams } from 'expo-router';
+import type { ReactNode } from 'react';
 
 import { isStep, type Step } from '@/domain/steps';
 import { SituationStep } from '@/features/wizard/situation-step';
+import { ThoughtList } from '@/features/wizard/thought-list';
 import { WizardScreen } from '@/features/wizard/wizard-screen';
+
+const STEP_CONTENT: Partial<Record<Step, ReactNode>> = {
+  situation: <SituationStep />,
+  'automatic-thoughts': <ThoughtList name="automaticThoughts" title="Pensées ajoutées" />,
+};
 
 export default function StepRoute() {
   const params = useLocalSearchParams<{ id: string; step: string }>();
@@ -10,7 +17,7 @@ export default function StepRoute() {
 
   return (
     <WizardScreen id={params.id} step={step}>
-      {step === 'situation' ? <SituationStep /> : undefined}
+      {STEP_CONTENT[step]}
     </WizardScreen>
   );
 }
