@@ -18,7 +18,7 @@ Pour changer de version de Node, mets à jour ensemble `.nvmrc`, `engines.node` 
 
 ## Nouveau module natif
 
-Un paquet avec du code natif (plugin dans `app.json`, ou `npx expo install` qui le signale) n'existe pas dans le binaire déjà installé sur le simulateur : Metro seul ne suffit pas. Reconstruis avec `npm run ios`, qui relance `pod install` (le script fixe `LANG`, sans quoi CocoaPods plante). Si plusieurs simulateurs tournent, passe `-- --device <nom ou UDID>`.
+Un paquet avec du code natif (plugin dans `app.json`, ou `npx expo install` qui le signale) n'existe pas dans le binaire déjà installé sur le simulateur : Metro seul ne suffit pas. Reconstruis avec `npm run ios`, qui relance `pod install` (le script fixe `LANG`, sans quoi CocoaPods plante). Si plusieurs simulateurs tournent, passe `-- --device <nom ou UDID>`. Préfixe par `EXPO_PUBLIC_SEED=1` pour charger les entrées d'exemple et comparer le rendu aux captures de `design/screens/`.
 
 ## Fichiers générés par Metro
 
