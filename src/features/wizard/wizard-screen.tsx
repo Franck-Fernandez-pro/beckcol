@@ -11,6 +11,7 @@ import { Text } from '@/components/ui/text';
 import { isStepFilled, STEPS, type Step } from '@/domain/steps';
 
 import type { FormValues } from './form';
+import { buildStepStack, holdsStepsUpTo } from './step-stack';
 import { StepIndicator } from './step-indicator';
 import { STEP_COPY } from './steps-copy';
 
@@ -31,7 +32,7 @@ export function WizardScreen({ id, step, children }: WizardScreenProps) {
     boolean
   >;
 
-  const stackIsConsistent = () => navigation.getState()?.routes.length === index + 1;
+  const stackIsConsistent = () => holdsStepsUpTo(navigation.getState(), id, index);
 
   useEffect(() => {
     if (!stackIsConsistent()) rebuildStack(index);
@@ -39,11 +40,10 @@ export function WizardScreen({ id, step, children }: WizardScreenProps) {
   }, []);
 
   function rebuildStack(to: number) {
-    // Le typage des routes n'est pas généré pour ce navigateur imbriqué.
-    navigation.reset({
-      index: to,
-      routes: STEPS.slice(0, to + 1).map((s) => ({ name: '[step]', params: { id, step: s } })),
-    } as unknown as Parameters<typeof navigation.reset>[0]);
+    const state = navigation.getState();
+    if (!state) return;
+    // Le routeur attribue une clé aux nouvelles routes, mais le typage de reset l'exige déjà.
+    navigation.reset(buildStepStack(state, id, to) as Parameters<typeof navigation.reset>[0]);
   }
 
   function goTo(target: Step) {
