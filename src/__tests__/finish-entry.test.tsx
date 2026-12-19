@@ -1,36 +1,13 @@
-import { PortalHost } from '@rn-primitives/portal';
-import { Stack } from 'expo-router';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 
 import { completedEntry, draftEntry } from '@/domain/fixtures';
 import { groupEntries } from '@/domain/group-entries';
 import { selectEntryById } from '@/store/entry-store';
 import { useEntryStore } from '@/store';
-
-import Home from '../../app/index';
-import StepRoute from '../../app/entry/[id]/edit/[step]';
-import EditLayout from '../../app/entry/[id]/edit/_layout';
+import { renderApp } from '@/test-utils/render-app';
 
 let mockUuid = 0;
 jest.mock('expo-crypto', () => ({ randomUUID: () => `uuid-${++mockUuid}` }));
-
-function RootLayout() {
-  return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <Stack screenOptions={{ headerShown: false }} />
-      <PortalHost />
-    </GestureHandlerRootView>
-  );
-}
-
-const renderApp = () =>
-  renderRouter({
-    _layout: RootLayout,
-    index: Home,
-    'entry/[id]/edit/_layout': EditLayout,
-    'entry/[id]/edit/[step]': StepRoute,
-  });
 
 const saved = (id: string) => selectEntryById(id)(useEntryStore.getState());
 const completedIds = () =>
@@ -38,6 +15,14 @@ const completedIds = () =>
 const draftIds = () => groupEntries(useEntryStore.getState().entries).drafts.map((e) => e.id);
 
 const press = (name: string | RegExp) => fireEvent.press(screen.getByRole('button', { name }));
+const resume = async (title: string) => {
+  await fireEvent.press(screen.getByText(title));
+  await press('Reprendre');
+};
+const editSituation = async (title: string) => {
+  await fireEvent.press(screen.getByText(title));
+  await fireEvent.press(screen.getByRole('link', { name: 'Modifier Situation' }));
+};
 const pressNext = () => press('Suivant');
 const closeWizard = () => press('Fermer');
 const goToStep = (n: number) => press(`Étape ${n} sur 6`);
@@ -69,7 +54,7 @@ describe('Terminer une entrée', () => {
     await closeWizard();
     expect(draftIds()).toEqual(['uuid-1']);
 
-    await fireEvent.press(screen.getByText('Réunion tendue'));
+    await resume('Réunion tendue');
     expect(app.getPathname()).toBe('/entry/uuid-1/edit/automatic-thoughts');
 
     await addThought('Je ne suis pas à la hauteur');
@@ -87,12 +72,12 @@ describe('Terminer une entrée', () => {
     await fireEvent(screen.getByLabelText('Intensité après Honte'), 'valueChange', 3);
     await press('Terminer');
 
-    expect(app.getPathname()).toBe('/');
+    expect(app.getPathname()).toBe('/entry/uuid-1');
     expect(completedIds()).toEqual(['uuid-1']);
     expect(saved('uuid-1')?.emotions).toEqual([
       expect.objectContaining({ label: 'Honte', before: 7, after: 3 }),
     ]);
-    expect(screen.getByText('Terminées')).toBeOnTheScreen();
+    expect(screen.getByText('Terminée')).toBeOnTheScreen();
   });
 
   it('termine quand même une entrée réduite à sa Situation, après le récapitulatif', async () => {
@@ -114,7 +99,7 @@ describe('Terminer une entrée', () => {
 
     await press('Terminer quand même');
 
-    expect(app.getPathname()).toBe('/');
+    expect(app.getPathname()).toBe('/entry/uuid-1');
     expect(completedIds()).toEqual(['uuid-1']);
   });
 
@@ -122,7 +107,7 @@ describe('Terminer une entrée', () => {
     await act(async () => useEntryStore.setState({ entries: [draftEntry] }));
     const app = await renderApp();
 
-    await fireEvent.press(screen.getByText(draftEntry.title!));
+    await resume(draftEntry.title!);
     await goToStep(6);
     await press('Terminer');
     await closeRecap();
@@ -144,7 +129,7 @@ describe('Terminer une entrée', () => {
     await act(async () => useEntryStore.setState({ entries: [draftEntry] }));
     const app = await renderApp();
 
-    await fireEvent.press(screen.getByText(draftEntry.title!));
+    await resume(draftEntry.title!);
     await goToStep(6);
     await press('Terminer');
     await press('Aucune pensée réaliste · Étape 5');
@@ -158,7 +143,7 @@ describe('Terminer une entrée', () => {
     await act(async () => useEntryStore.setState({ entries: [draftEntry] }));
     await renderApp();
 
-    await fireEvent.press(screen.getByText(draftEntry.title!));
+    await resume(draftEntry.title!);
     await goToStep(6);
     expect(screen.getByLabelText('Intensité après Tristesse')).toBeOnTheScreen();
     await closeWizard();
@@ -181,7 +166,7 @@ describe('Terminer une entrée', () => {
     );
     await renderApp();
 
-    await fireEvent.press(screen.getByText(draftEntry.title!));
+    await resume(draftEntry.title!);
     await goToStep(6);
     expect(screen.getByText('À évaluer')).toBeOnTheScreen();
     await press('Terminer');
@@ -197,7 +182,7 @@ describe('Terminer une entrée', () => {
     await act(async () => useEntryStore.setState({ entries: [completedEntry] }));
     await renderApp();
 
-    await fireEvent.press(screen.getByText(completedEntry.title!));
+    await editSituation(completedEntry.title!);
     await goToStep(3);
     await press('Retirer Honte');
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Peur' }));
@@ -212,7 +197,7 @@ describe('Terminer une entrée', () => {
     await act(async () => useEntryStore.setState({ entries: [completedEntry] }));
     await renderApp();
 
-    await fireEvent.press(screen.getByText(completedEntry.title!));
+    await editSituation(completedEntry.title!);
     await goToStep(6);
     await press('Terminer');
 

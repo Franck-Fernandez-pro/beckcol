@@ -51,19 +51,19 @@ describe('Home', () => {
     expect(router.push).toHaveBeenCalledWith('/entry/new-id/edit/situation');
   });
 
-  it('toucher un brouillon ouvre provisoirement sa première étape incomplète', async () => {
+  it('toucher un brouillon ouvre son Détail', async () => {
     await act(async () => useEntryStore.setState({ entries: SEED_ENTRIES }));
     await render(<Home />);
     await fireEvent.press(screen.getByText('Message de ma sœur resté sans réponse depuis hier'));
 
-    expect(router.push).toHaveBeenCalledWith('/entry/seed-2/edit/questioning');
+    expect(router.push).toHaveBeenCalledWith('/entry/seed-2');
   });
 
-  it('toucher une entrée terminée ouvre provisoirement l’étape Situation', async () => {
+  it('toucher une entrée terminée ouvre son Détail', async () => {
     await act(async () => useEntryStore.setState({ entries: SEED_ENTRIES }));
     await render(<Home />);
     await fireEvent.press(screen.getByText('Critique du rapport en réunion'));
 
-    expect(router.push).toHaveBeenCalledWith('/entry/seed-1/edit/situation');
+    expect(router.push).toHaveBeenCalledWith('/entry/seed-1');
   });
 });
