@@ -48,7 +48,7 @@ export function IntensitySlider({
         />
         {showMarker && (
           // Le slider natif ne dessine pas de repère : on le superpose à la piste, entre les centres extrêmes du curseur.
-          <View className="pointer-events-none absolute left-3.5 right-3.5 top-[15px] h-3.5">
+          <View className="pointer-events-none absolute left-3.5 right-3.5 top-[15px] z-10 h-3.5">
             <View
               className="absolute -ml-px h-full w-0.5 rounded-full bg-muted-foreground"
               style={{ left: `${marker * 10}%` }}
