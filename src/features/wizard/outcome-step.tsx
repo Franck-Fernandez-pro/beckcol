@@ -23,7 +23,7 @@ import { missingItems, stepNumber, type MissingItem, type Step } from '@/domain/
 import { useEntryStore } from '@/store';
 
 import type { FormValues } from './form';
-import { IntensitySlider, IntensityValue } from './intensity-slider';
+import { IntensityRow, IntensityValue } from './intensity-slider';
 import { useFlush } from './use-autosave';
 import { useStepNavigation } from './use-step-navigation';
 import { WizardScreen } from './wizard-screen';
@@ -96,25 +96,21 @@ type OutcomeRowProps = {
 
 function OutcomeRow({ emotion, onChange }: OutcomeRowProps) {
   return (
-    <View className="gap-0.5 border-t border-border pb-3 pt-2">
-      <View className="min-h-11 flex-row items-center gap-2.5">
-        <Text className="flex-1 font-semibold">{emotion.label}</Text>
-        {emotion.before !== undefined && (
-          <Badge>
-            <Text>Avant {emotion.before}</Text>
-          </Badge>
-        )}
-        <View className="min-w-[58px] items-end">
-          <IntensityValue value={emotion.after} />
-        </View>
+    <IntensityRow
+      label={emotion.label}
+      accessibilityLabel={`Intensité après ${emotion.label}`}
+      value={emotion.after}
+      onChange={onChange}
+      marker={emotion.before}>
+      {emotion.before !== undefined && (
+        <Badge>
+          <Text>Avant {emotion.before}</Text>
+        </Badge>
+      )}
+      <View className="min-w-[58px] items-end">
+        <IntensityValue value={emotion.after} />
       </View>
-      <IntensitySlider
-        accessibilityLabel={`Intensité après ${emotion.label}`}
-        value={emotion.after}
-        onChange={onChange}
-        marker={emotion.before}
-      />
-    </View>
+    </IntensityRow>
   );
 }
 

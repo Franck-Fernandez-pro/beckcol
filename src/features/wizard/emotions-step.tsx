@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 import { useEntryStore } from '@/store';
 
 import type { FormValues } from './form';
-import { IntensitySlider, IntensityValue } from './intensity-slider';
+import { IntensityRow, IntensityValue } from './intensity-slider';
 
 export function EmotionsStep() {
   const { control, getValues } = useFormContext<FormValues>();
@@ -154,23 +154,19 @@ type EmotionRowProps = {
 
 function EmotionRow({ label, before, onChange, onRemove }: EmotionRowProps) {
   return (
-    <View className="gap-0.5 border-t border-border pb-3 pt-2">
-      <View className="min-h-11 flex-row items-center gap-2.5">
-        <Text className="flex-1 font-semibold">{label}</Text>
-        <IntensityValue value={before} />
-        <Pressable
-          role="button"
-          accessibilityLabel={`Retirer ${label}`}
-          onPress={onRemove}
-          className="-mr-3 size-11 items-center justify-center">
-          <Icon as={XIcon} className="size-[18px] text-muted-foreground" />
-        </Pressable>
-      </View>
-      <IntensitySlider
-        accessibilityLabel={`Intensité ${label}`}
-        value={before}
-        onChange={onChange}
-      />
-    </View>
+    <IntensityRow
+      label={label}
+      accessibilityLabel={`Intensité ${label}`}
+      value={before}
+      onChange={onChange}>
+      <IntensityValue value={before} />
+      <Pressable
+        role="button"
+        accessibilityLabel={`Retirer ${label}`}
+        onPress={onRemove}
+        className="-mr-3 size-11 items-center justify-center">
+        <Icon as={XIcon} className="size-[18px] text-muted-foreground" />
+      </Pressable>
+    </IntensityRow>
   );
 }

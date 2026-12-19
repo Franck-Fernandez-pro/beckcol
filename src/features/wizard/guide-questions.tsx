@@ -1,17 +1,19 @@
-import { ChevronDownIcon, ChevronUpIcon, LightbulbIcon } from 'lucide-react-native';
-import { useState } from 'react';
+import { LightbulbIcon } from 'lucide-react-native';
 import { View } from 'react-native';
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import {
+  Collapsible,
+  CollapsibleChevron,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { GUIDE_QUESTIONS } from '@/domain/guide-questions';
 
 export function GuideQuestions() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="rounded-lg bg-accent">
+    <Collapsible className="rounded-lg bg-accent">
       <CollapsibleTrigger
         accessibilityLabel={`Questions-guides ${GUIDE_QUESTIONS.length}`}
         className="min-h-13 flex-row items-center gap-2.5 px-3.5">
@@ -20,10 +22,7 @@ export function GuideQuestions() {
         <Text className="text-footnote font-medium text-accent-foreground">
           {GUIDE_QUESTIONS.length}
         </Text>
-        <Icon
-          as={open ? ChevronUpIcon : ChevronDownIcon}
-          className="size-4.5 text-accent-foreground"
-        />
+        <CollapsibleChevron className="size-4.5 text-accent-foreground" />
       </CollapsibleTrigger>
       <CollapsibleContent className="gap-2.5 px-4 pb-4">
         {GUIDE_QUESTIONS.map((question, index) => (
