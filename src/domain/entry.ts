@@ -14,3 +14,7 @@ export type Entry = {
   createdAt: string;
   updatedAt: string;
 };
+
+export function completeEntry(entry: Entry, now: string): Entry {
+  return { ...entry, completedAt: entry.completedAt ?? now };
+}

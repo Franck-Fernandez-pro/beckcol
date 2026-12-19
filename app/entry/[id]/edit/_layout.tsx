@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { formSchema, initialValues, type FormValues } from '@/features/wizard/form';
-import { useAutosave } from '@/features/wizard/use-autosave';
+import { FlushContext, useAutosave } from '@/features/wizard/use-autosave';
 import { selectEntryById } from '@/store/entry-store';
 import { useEntryStore } from '@/store';
 
@@ -31,7 +31,9 @@ export default function EditLayout() {
 
   return (
     <FormProvider {...form}>
-      <Stack screenOptions={{ headerShown: false }} />
+      <FlushContext value={flush}>
+        <Stack screenOptions={{ headerShown: false }} />
+      </FlushContext>
     </FormProvider>
   );
 }
