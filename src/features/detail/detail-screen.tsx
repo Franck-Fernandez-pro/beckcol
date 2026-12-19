@@ -27,6 +27,7 @@ export function DetailScreen({ id }: { id: string }) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const deleteEntry = () => {
+    setConfirmingDelete(false);
     router.dismissTo('/');
     useEntryStore.getState().deleteEntry(id);
   };
