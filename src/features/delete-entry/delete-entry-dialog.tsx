@@ -1,5 +1,3 @@
-import { View } from 'react-native';
-
 import {
   AlertDialog,
   AlertDialogAction,
@@ -7,6 +5,7 @@ import {
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
+  AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Text } from '@/components/ui/text';
@@ -21,20 +20,18 @@ export function DeleteEntryDialog({ open, onCancel, onConfirm }: DeleteEntryDial
   return (
     // Pas d'onOpenChange : « Supprimer » le déclenche aussi, avant son onPress.
     <AlertDialog open={open}>
-      <AlertDialogContent className="mx-4 gap-4 self-stretch bg-card px-5 pb-5 pt-6">
-        <View className="gap-2">
-          <AlertDialogTitle className="text-title-3 font-semibold">
-            Supprimer définitivement cette entrée ?
-          </AlertDialogTitle>
-          <AlertDialogDescription className="text-subheadline text-muted-foreground">
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Supprimer définitivement cette entrée ?</AlertDialogTitle>
+          <AlertDialogDescription>
             Elle disparaîtra de BeckCol. Cette action est irréversible.
           </AlertDialogDescription>
-        </View>
-        <AlertDialogFooter className="flex-row gap-2.5">
-          <AlertDialogCancel className="min-h-12 flex-1 bg-card" onPress={onCancel}>
+        </AlertDialogHeader>
+        <AlertDialogFooter className="flex-row">
+          <AlertDialogCancel className="flex-1" onPress={onCancel}>
             <Text className="font-medium">Annuler</Text>
           </AlertDialogCancel>
-          <AlertDialogAction variant="destructive" className="min-h-12 flex-1" onPress={onConfirm}>
+          <AlertDialogAction variant="destructive" className="flex-1" onPress={onConfirm}>
             <Text>Supprimer</Text>
           </AlertDialogAction>
         </AlertDialogFooter>

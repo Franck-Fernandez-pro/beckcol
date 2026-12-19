@@ -47,7 +47,7 @@ beforeEach(async () => {
 });
 
 describe('Terminer une entrée', () => {
-  it('reprend un brouillon, le remplit et le termine : il passe dans « Terminées »', async () => {
+  it('reprend un brouillon, le remplit et le termine : Home le range dans « Terminées »', async () => {
     const app = await renderApp();
 
     await startEntry('Réunion tendue');
@@ -78,6 +78,13 @@ describe('Terminer une entrée', () => {
       expect.objectContaining({ label: 'Honte', before: 7, after: 3 }),
     ]);
     expect(screen.getByText('Terminée')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('link', { name: 'BeckCol' }));
+
+    expect(app.getPathname()).toBe('/');
+    expect(screen.getByText('Terminées')).toBeOnTheScreen();
+    expect(screen.queryByText('À terminer')).not.toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^Réunion tendue, / })).toBeOnTheScreen();
   });
 
   it('termine quand même une entrée réduite à sa Situation, après le récapitulatif', async () => {

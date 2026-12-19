@@ -1,5 +1,6 @@
+import { useFocusEffect } from 'expo-router';
 import { XIcon } from 'lucide-react-native';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { Keyboard, KeyboardAvoidingView, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
-import { isStepFilled, STEPS, type Step } from '@/domain/steps';
+import { isStepFilled, stepNumber, STEPS, type Step } from '@/domain/steps';
 
 import type { FormValues } from './form';
 import { StepIndicator } from './step-indicator';
@@ -39,10 +40,13 @@ export function WizardScreen({ id, step, primaryAction, children }: WizardScreen
 
   const { goTo, close, repairStack } = useStepNavigation(id, step);
 
-  useEffect(() => {
-    repairStack();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Une étape poussée depuis le Détail ou Home n'est pas encore focus à son montage.
+  useFocusEffect(
+    useCallback(() => {
+      repairStack();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+  );
 
   const copy = STEP_COPY[step];
   const previous = STEPS[index - 1];
@@ -77,7 +81,7 @@ export function WizardScreen({ id, step, primaryAction, children }: WizardScreen
           className="grow gap-5 px-5 pb-6 pt-2">
           <View className="gap-2">
             <Text className="text-footnote font-medium text-muted-foreground">
-              Étape {index + 1} sur 6
+              Étape {stepNumber(step)} sur 6
             </Text>
             <Text variant="h2">{copy.title}</Text>
             <Text variant="muted">{copy.instruction}</Text>

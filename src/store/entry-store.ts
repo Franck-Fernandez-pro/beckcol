@@ -1,7 +1,7 @@
 import { create, type StoreApi, type UseBoundStore } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 
-import { completeEntry, type Entry } from '@/domain/entry';
+import { markCompleted, type Entry } from '@/domain/entry';
 
 export const STORE_VERSION = 1;
 export const STORE_KEY = 'beckcol-entries';
@@ -56,7 +56,7 @@ export function createEntryStore(storage: StateStorage): EntryStore {
           set((state) => {
             const now = new Date().toISOString();
             return {
-              entries: state.entries.map((e) => (e.id === id ? completeEntry(e, now) : e)),
+              entries: state.entries.map((e) => (e.id === id ? markCompleted(e, now) : e)),
             };
           }),
       }),

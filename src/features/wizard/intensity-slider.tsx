@@ -1,4 +1,5 @@
 import Slider from '@react-native-community/slider';
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { withUniwind } from 'uniwind';
 
@@ -58,6 +59,20 @@ export function IntensitySlider({
       <Text className="min-w-[18px] text-center text-caption tabular-nums text-muted-foreground">
         10
       </Text>
+    </View>
+  );
+}
+
+type IntensityRowProps = IntensitySliderProps & { label: string; children: ReactNode };
+
+export function IntensityRow({ label, children, ...slider }: IntensityRowProps) {
+  return (
+    <View className="gap-0.5 border-t border-border pb-3 pt-2">
+      <View className="min-h-11 flex-row items-center gap-2.5">
+        <Text className="flex-1 font-semibold">{label}</Text>
+        {children}
+      </View>
+      <IntensitySlider {...slider} />
     </View>
   );
 }

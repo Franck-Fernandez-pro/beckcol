@@ -1,49 +1,48 @@
-import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react-native';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Card } from '@/components/ui/card';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { Icon } from '@/components/ui/icon';
+import {
+  Collapsible,
+  CollapsibleChevron,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { Text } from '@/components/ui/text';
-import type { Entry, Thought } from '@/domain/entry';
-import type { Step } from '@/domain/steps';
-import { cn } from '@/lib/utils';
+import { ThoughtRows, ValueRows } from '@/components/value-rows';
+import type { Entry } from '@/domain/entry';
+import { isStepFilled, type Step } from '@/domain/steps';
 
 type EntryCardsProps = { entry: Entry; onOpenStep: (step: Step) => void };
 
 export function EntryCards({ entry, onOpenStep }: EntryCardsProps) {
-  const card = (step: Step) => ({ step, onOpenStep });
+  const card = (step: Step) => ({ step, empty: !isStepFilled(entry, step), onOpenStep });
 
   return (
     <>
-      <EntryCard title="Situation" empty={entry.situation.trim() === ''} {...card('situation')}>
-        <Paragraph>{entry.situation}</Paragraph>
+      <EntryCard title="Situation" {...card('situation')}>
+        <Text>{entry.situation}</Text>
       </EntryCard>
-      <EntryCard
-        title="Pensées automatiques"
-        empty={entry.automaticThoughts.length === 0}
-        {...card('automatic-thoughts')}>
+      <EntryCard title="Pensées automatiques" {...card('automatic-thoughts')}>
         <ThoughtRows thoughts={entry.automaticThoughts} />
       </EntryCard>
-      <EntryCard title="Émotions" empty={entry.emotions.length === 0} {...card('emotions')}>
-        {entry.emotions.map((emotion, index) => (
-          <Row key={emotion.id} first={index === 0}>
-            <Text className="flex-1 text-[16px] leading-[23px]">{emotion.label}</Text>
-            <Value>{emotion.before === undefined ? 'À évaluer' : `${emotion.before} / 10`}</Value>
-          </Row>
-        ))}
-      </EntryCard>
       <EntryCard
-        title="Mise en question"
-        empty={(entry.questioning ?? '').trim() === ''}
-        {...card('questioning')}>
-        <Paragraph>{entry.questioning}</Paragraph>
+        title="Émotions"
+        {...card('emotions')}
+        // La carte liste aussi les émotions sans intensité (« À évaluer ») : elle n'est vide que sans émotion.
+        empty={entry.emotions.length === 0}>
+        <ValueRows
+          rows={entry.emotions.map((emotion) => ({
+            key: emotion.id,
+            label: emotion.label,
+            value: emotion.before === undefined ? 'À évaluer' : `${emotion.before} / 10`,
+          }))}
+        />
       </EntryCard>
-      <EntryCard
-        title="Pensées réalistes"
-        empty={entry.realisticThoughts.length === 0}
-        {...card('realistic-thoughts')}>
+      <EntryCard title="Mise en question" {...card('questioning')}>
+        <Text>{entry.questioning}</Text>
+      </EntryCard>
+      <EntryCard title="Pensées réalistes" {...card('realistic-thoughts')}>
         <ThoughtRows thoughts={entry.realisticThoughts} />
       </EntryCard>
     </>
@@ -59,20 +58,15 @@ type EntryCardProps = {
 };
 
 function EntryCard({ title, empty, step, onOpenStep, children }: EntryCardProps) {
-  const [open, setOpen] = useState(true);
-
   return (
     <Card>
-      <Collapsible open={open} onOpenChange={setOpen}>
+      <Collapsible defaultOpen>
         <View className="min-h-13 flex-row items-center pr-1">
           <CollapsibleTrigger
             accessibilityLabel={title}
             className="min-h-13 flex-1 flex-row items-center gap-2 pl-4">
             <Text className="font-semibold">{title}</Text>
-            <Icon
-              as={open ? ChevronUpIcon : ChevronDownIcon}
-              className="size-[18px] text-muted-foreground"
-            />
+            <CollapsibleChevron className="size-[18px] text-muted-foreground" />
           </CollapsibleTrigger>
           <Pressable
             role="link"
@@ -101,35 +95,5 @@ function EntryCard({ title, empty, step, onOpenStep, children }: EntryCardProps)
         </CollapsibleContent>
       </Collapsible>
     </Card>
-  );
-}
-
-function Paragraph({ children }: { children: ReactNode }) {
-  return <Text className="text-[16px] leading-[23px]">{children}</Text>;
-}
-
-function ThoughtRows({ thoughts }: { thoughts: Thought[] }) {
-  return thoughts.map((thought, index) => (
-    <Row key={thought.id} first={index === 0}>
-      <Text className="flex-1 text-[16px] leading-[23px]">{thought.text}</Text>
-      <Value>{`${thought.belief} %`}</Value>
-    </Row>
-  ));
-}
-
-function Row({ first, children }: { first: boolean; children: ReactNode }) {
-  return (
-    <View
-      className={cn('flex-row items-baseline gap-3', !first && 'border-t border-border pt-2.5')}>
-      {children}
-    </View>
-  );
-}
-
-function Value({ children }: { children: string }) {
-  return (
-    <Text className="text-footnote font-semibold tabular-nums text-muted-foreground">
-      {children}
-    </Text>
   );
 }

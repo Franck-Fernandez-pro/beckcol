@@ -136,20 +136,20 @@ describe('EmotionsStep', () => {
     await renderStep();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Autre…' }));
-    await fireEvent.changeText(screen.getByLabelText('Autre émotion'), '  Nostalgie ');
-    await fireEvent(screen.getByLabelText('Autre émotion'), 'submitEditing');
+    await fireEvent.changeText(screen.getByLabelText('Émotion perso'), '  Nostalgie ');
+    await fireEvent(screen.getByLabelText('Émotion perso'), 'submitEditing');
     await waitForAutosave();
 
     expect(saved()?.emotions).toEqual([{ id: 'emotion-id', label: 'Nostalgie' }]);
-    expect(screen.queryByLabelText('Autre émotion')).not.toBeOnTheScreen();
+    expect(screen.queryByLabelText('Émotion perso')).not.toBeOnTheScreen();
   });
 
   it('n’ajoute pas deux fois une émotion saisie avec une autre casse', async () => {
     await renderStep({ emotions: [{ id: 'e1', label: 'Honte', before: 7 }] });
 
     await fireEvent.press(screen.getByRole('button', { name: 'Autre…' }));
-    await fireEvent.changeText(screen.getByLabelText('Autre émotion'), ' honte ');
-    await fireEvent(screen.getByLabelText('Autre émotion'), 'submitEditing');
+    await fireEvent.changeText(screen.getByLabelText('Émotion perso'), ' honte ');
+    await fireEvent(screen.getByLabelText('Émotion perso'), 'submitEditing');
     await fireEvent.press(chip('Peur'));
     await waitForAutosave();
 
@@ -163,8 +163,8 @@ describe('EmotionsStep', () => {
     await renderStep();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Autre…' }));
-    await fireEvent.changeText(screen.getByLabelText('Autre émotion'), 'solitude');
-    await fireEvent(screen.getByLabelText('Autre émotion'), 'submitEditing');
+    await fireEvent.changeText(screen.getByLabelText('Émotion perso'), 'solitude');
+    await fireEvent(screen.getByLabelText('Émotion perso'), 'submitEditing');
     await waitForAutosave();
 
     expect(saved()?.emotions).toEqual([{ id: 'emotion-id', label: 'Solitude' }]);

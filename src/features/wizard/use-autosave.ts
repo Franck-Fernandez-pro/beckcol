@@ -8,9 +8,13 @@ import type { FormValues } from './form';
 
 const DELAY_MS = 500;
 
-export const FlushContext = createContext<() => void>(() => {});
+export const FlushContext = createContext<(() => void) | null>(null);
 
-export const useFlush = () => use(FlushContext);
+export function useFlush() {
+  const flush = use(FlushContext);
+  if (!flush) throw new Error('useFlush doit être appelé sous FlushContext (EditLayout).');
+  return flush;
+}
 
 export function useAutosave(form: UseFormReturn<FormValues>, delay = DELAY_MS) {
   const flushRef = useRef<() => void>(() => {});

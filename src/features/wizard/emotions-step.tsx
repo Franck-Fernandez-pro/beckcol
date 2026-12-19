@@ -8,12 +8,17 @@ import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { customEmotions, hasEmotion, PREDEFINED_EMOTIONS } from '@/domain/emotions';
+import {
+  customEmotions,
+  hasEmotion,
+  isSameEmotionLabel,
+  PREDEFINED_EMOTIONS,
+} from '@/domain/emotions';
 import { cn } from '@/lib/utils';
 import { useEntryStore } from '@/store';
 
 import type { FormValues } from './form';
-import { IntensitySlider, IntensityValue } from './intensity-slider';
+import { IntensityRow, IntensityValue } from './intensity-slider';
 
 export function EmotionsStep() {
   const { control, getValues } = useFormContext<FormValues>();
@@ -30,7 +35,7 @@ export function EmotionsStep() {
   const add = (label: string) => {
     const trimmed = label.trim();
     if (trimmed === '' || hasEmotion(fields, trimmed)) return;
-    const chipLabel = chips.find((chip) => hasEmotion([{ label: chip }], trimmed));
+    const chipLabel = chips.find((chip) => isSameEmotionLabel(chip, trimmed));
     append({ id: randomUUID(), label: chipLabel ?? trimmed });
   };
 
@@ -70,7 +75,7 @@ export function EmotionsStep() {
             </ToggleGroupItem>
           );
         })}
-        <OtherEmotion onSubmit={add} />
+        <CustomEmotionInput onSubmit={add} />
       </ToggleGroup>
 
       {fields.length === 0 ? (
@@ -100,7 +105,7 @@ export function EmotionsStep() {
   );
 }
 
-function OtherEmotion({ onSubmit }: { onSubmit: (label: string) => void }) {
+function CustomEmotionInput({ onSubmit }: { onSubmit: (label: string) => void }) {
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState('');
 
@@ -112,7 +117,7 @@ function OtherEmotion({ onSubmit }: { onSubmit: (label: string) => void }) {
   if (editing) {
     return (
       <Input
-        accessibilityLabel="Autre émotion"
+        accessibilityLabel="Émotion perso"
         placeholder="Nom de l’émotion"
         className="h-11 min-h-11 min-w-40 rounded-full px-3.5 text-subheadline"
         autoFocus
@@ -149,23 +154,19 @@ type EmotionRowProps = {
 
 function EmotionRow({ label, before, onChange, onRemove }: EmotionRowProps) {
   return (
-    <View className="gap-0.5 border-t border-border pb-3 pt-2">
-      <View className="min-h-11 flex-row items-center gap-2.5">
-        <Text className="flex-1 font-semibold">{label}</Text>
-        <IntensityValue value={before} />
-        <Pressable
-          role="button"
-          accessibilityLabel={`Retirer ${label}`}
-          onPress={onRemove}
-          className="-mr-3 size-11 items-center justify-center">
-          <Icon as={XIcon} className="size-[18px] text-muted-foreground" />
-        </Pressable>
-      </View>
-      <IntensitySlider
-        accessibilityLabel={`Intensité ${label}`}
-        value={before}
-        onChange={onChange}
-      />
-    </View>
+    <IntensityRow
+      label={label}
+      accessibilityLabel={`Intensité ${label}`}
+      value={before}
+      onChange={onChange}>
+      <IntensityValue value={before} />
+      <Pressable
+        role="button"
+        accessibilityLabel={`Retirer ${label}`}
+        onPress={onRemove}
+        className="-mr-3 size-11 items-center justify-center">
+        <Icon as={XIcon} className="size-[18px] text-muted-foreground" />
+      </Pressable>
+    </IntensityRow>
   );
 }

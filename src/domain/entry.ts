@@ -15,6 +15,6 @@ export type Entry = {
   updatedAt: string;
 };
 
-export function completeEntry(entry: Entry, now: string): Entry {
+export function markCompleted(entry: Entry, now: string): Entry {
   return { ...entry, completedAt: entry.completedAt ?? now };
 }

@@ -182,6 +182,18 @@ describe('Cartes', () => {
     expect(app.getPathname()).toBe('/entry/seed-1/edit/realistic-thoughts');
   });
 
+  it('la carte Émotions liste une émotion sans intensité, « À évaluer »', async () => {
+    await act(async () =>
+      useEntryStore.setState({
+        entries: [{ ...draftEntry, emotions: [{ id: 'em-1', label: 'Peur' }] }],
+      })
+    );
+    await renderApp('/entry/seed-2');
+
+    expect(screen.getByText('À évaluer')).toBeOnTheScreen();
+    expect(screen.queryByRole('link', { name: 'Compléter Émotions' })).not.toBeOnTheScreen();
+  });
+
   it('« Compléter Mise en question » ouvre l’étape 4 d’un brouillon', async () => {
     const app = await renderApp('/entry/seed-2');
 

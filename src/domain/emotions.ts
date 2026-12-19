@@ -15,20 +15,23 @@ export const PREDEFINED_EMOTIONS = [
 
 const normalize = (label: string) => label.trim().toLocaleLowerCase('fr');
 
+export function isSameEmotionLabel(a: string, b: string): boolean {
+  return normalize(a) === normalize(b);
+}
+
 export function hasEmotion(emotions: Pick<Emotion, 'label'>[], label: string): boolean {
-  const wanted = normalize(label);
-  return emotions.some((emotion) => normalize(emotion.label) === wanted);
+  return emotions.some((emotion) => isSameEmotionLabel(emotion.label, label));
 }
 
 export function customEmotions(entries: Pick<Entry, 'emotions'>[]): string[] {
-  const known = PREDEFINED_EMOTIONS.map((label) => ({ label }));
-  const found: { label: string }[] = [];
+  const found: string[] = [];
+  const isKnown = (label: string) =>
+    [...PREDEFINED_EMOTIONS, ...found].some((known) => isSameEmotionLabel(known, label));
   for (const { emotions } of entries) {
     for (const { label } of emotions) {
       const trimmed = label.trim();
-      if (trimmed === '' || hasEmotion(known, trimmed) || hasEmotion(found, trimmed)) continue;
-      found.push({ label: trimmed });
+      if (trimmed !== '' && !isKnown(trimmed)) found.push(trimmed);
     }
   }
-  return found.map(({ label }) => label);
+  return found;
 }

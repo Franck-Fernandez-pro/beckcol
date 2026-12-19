@@ -1,6 +1,6 @@
 import type { Entry } from './entry';
 import { completedEntry, completedShortEntry, draftEntry } from './fixtures';
-import { firstIncompleteStep, isStepFilled, missingItems, STEPS } from './steps';
+import { firstIncompleteStep, isStepFilled, missingItems, stepNumber, STEPS } from './steps';
 
 const empty: Entry = { ...completedShortEntry, situation: '', completedAt: undefined };
 
@@ -14,6 +14,14 @@ describe('STEPS', () => {
       'realistic-thoughts',
       'outcome',
     ]);
+  });
+});
+
+describe('stepNumber', () => {
+  it('numérote les étapes de 1 à 6, comme l’interface', () => {
+    expect(stepNumber('situation')).toBe(1);
+    expect(stepNumber('questioning')).toBe(4);
+    expect(stepNumber('outcome')).toBe(6);
   });
 });
 

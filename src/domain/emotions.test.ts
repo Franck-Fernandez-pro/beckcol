@@ -1,5 +1,5 @@
 import type { Emotion } from './entry';
-import { customEmotions, hasEmotion, PREDEFINED_EMOTIONS } from './emotions';
+import { customEmotions, hasEmotion, isSameEmotionLabel, PREDEFINED_EMOTIONS } from './emotions';
 import { completedEntry, CUSTOM_EMOTIONS, draftEntry } from './fixtures';
 
 const emotion = (label: string): Emotion => ({ id: label, label });
@@ -22,20 +22,26 @@ describe('PREDEFINED_EMOTIONS', () => {
   });
 });
 
-describe('hasEmotion', () => {
+describe('isSameEmotionLabel', () => {
   it.each(['Honte', 'honte', 'HONTE', '  Honte ', ' honte'])(
-    'reconnaît « %s » comme Honte déjà ajoutée',
+    'reconnaît « %s » comme Honte',
     (label) => {
-      expect(hasEmotion([emotion('Anxiété'), emotion('Honte')], label)).toBe(true);
+      expect(isSameEmotionLabel(' Honte', label)).toBe(true);
     }
   );
 
-  it('ignore la casse et les espaces du libellé enregistré', () => {
-    expect(hasEmotion([emotion(' solitude  ')], 'Solitude')).toBe(true);
+  it('distingue les émotions qui ne diffèrent que par leurs accents', () => {
+    expect(isSameEmotionLabel('Colère', 'Colere')).toBe(false);
   });
 
-  it('distingue les émotions qui ne diffèrent que par leurs accents', () => {
-    expect(hasEmotion([emotion('Colère')], 'Colere')).toBe(false);
+  it('distingue deux émotions différentes', () => {
+    expect(isSameEmotionLabel('Honte', 'Peur')).toBe(false);
+  });
+});
+
+describe('hasEmotion', () => {
+  it('reconnaît une émotion déjà ajoutée, quelle que soit sa casse', () => {
+    expect(hasEmotion([emotion('Anxiété'), emotion(' honte ')], 'Honte')).toBe(true);
   });
 
   it('répond non pour une émotion absente ou une liste vide', () => {
