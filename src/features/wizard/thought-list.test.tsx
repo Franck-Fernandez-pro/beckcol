@@ -118,6 +118,19 @@ describe('ThoughtList', () => {
     expect(screen.getByRole('heading', { name: 'Pensées ajoutées · 1' })).toBeOnTheScreen();
   });
 
+  it('propose un exemple de pensée réaliste, pas de pensée automatique', async () => {
+    await render(
+      <Harness values={{}}>
+        <ThoughtList name="realisticThoughts" title="Pensées réalistes ajoutées" />
+      </Harness>
+    );
+
+    expect(screen.getByLabelText('Nouvelle pensée')).toHaveProp(
+      'placeholder',
+      'Ex. « J’ai déjà rendu des rapports bien reçus »'
+    );
+  });
+
   it('se branche sur les pensées réalistes avec son propre titre', async () => {
     await render(
       <Harness values={{ automaticThoughts: [first] }}>

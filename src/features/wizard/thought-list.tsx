@@ -20,6 +20,11 @@ import type { FormValues } from './form';
 
 const DEFAULT_BELIEF = 50;
 
+const PLACEHOLDERS = {
+  automaticThoughts: 'Ex. « Je ne suis pas à la hauteur »',
+  realisticThoughts: 'Ex. « J’ai déjà rendu des rapports bien reçus »',
+};
+
 type ThoughtListProps = {
   name: 'automaticThoughts' | 'realisticThoughts';
   title: string;
@@ -44,7 +49,7 @@ export function ThoughtList({ name, title }: ThoughtListProps) {
         <Textarea
           className="min-h-[72px] px-3.5 py-3"
           accessibilityLabel="Nouvelle pensée"
-          placeholder="Ex. « Je ne suis pas à la hauteur »"
+          placeholder={PLACEHOLDERS[name]}
           value={text}
           onChangeText={setText}
         />
