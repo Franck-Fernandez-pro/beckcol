@@ -36,7 +36,7 @@ export function OutcomeStep({ id }: { id: string }) {
   const [afterOverrides, setAfterOverrides] = useState<Record<string, number>>({});
   const [missing, setMissing] = useState<MissingItem[]>([]);
 
-  const completeAsIs = () => {
+  const completeAndClose = () => {
     useEntryStore.getState().completeEntry(id);
     closeToDetail();
   };
@@ -45,7 +45,7 @@ export function OutcomeStep({ id }: { id: string }) {
     setValue('emotions', reassess(getValues('emotions'), afterOverrides));
     flush();
     const items = missingItems(getValues());
-    if (items.length === 0) completeAsIs();
+    if (items.length === 0) completeAndClose();
     else setMissing(items);
   };
 
@@ -83,7 +83,7 @@ export function OutcomeStep({ id }: { id: string }) {
         items={missing}
         onClose={() => setMissing([])}
         onOpenStep={openStep}
-        onCompleteAsIs={completeAsIs}
+        onCompleteAnyway={completeAndClose}
       />
     </WizardScreen>
   );
@@ -139,14 +139,14 @@ type MissingItemsDialogProps = {
   items: MissingItem[];
   onClose: () => void;
   onOpenStep: (step: Step) => void;
-  onCompleteAsIs: () => void;
+  onCompleteAnyway: () => void;
 };
 
 function MissingItemsDialog({
   items,
   onClose,
   onOpenStep,
-  onCompleteAsIs,
+  onCompleteAnyway,
 }: MissingItemsDialogProps) {
   return (
     <AlertDialog open={items.length > 0} onOpenChange={(open) => !open && onClose()}>
@@ -177,7 +177,7 @@ function MissingItemsDialog({
           })}
         </View>
         <AlertDialogFooter>
-          <AlertDialogAction onPress={onCompleteAsIs}>
+          <AlertDialogAction onPress={onCompleteAnyway}>
             <Text>Terminer quand même</Text>
           </AlertDialogAction>
           <AlertDialogCancel>
