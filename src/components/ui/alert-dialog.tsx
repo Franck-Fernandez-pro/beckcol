@@ -38,6 +38,8 @@ function AlertDialogOverlay({
         <NativeOnlyAnimatedView
           entering={FadeIn.duration(200).delay(50).reduceMotion(ReduceMotion.System)}
           exiting={FadeOut.duration(150).reduceMotion(ReduceMotion.System)}
+          // Un Pressable est accessible par défaut sur iOS et regrouperait tout le dialogue en un seul élément VoiceOver.
+          accessible={false}
           as="Pressable">
           <>{children}</>
         </NativeOnlyAnimatedView>
@@ -127,7 +129,7 @@ function AlertDialogCancel({
   return (
     <TextClassContext.Provider value={buttonTextVariants({ variant: 'outline' })}>
       <AlertDialogPrimitive.Cancel
-        className={cn(buttonVariants({ variant: 'outline' }), 'min-h-12 bg-card', className)}
+        className={cn(buttonVariants({ variant: 'outline' }), 'min-h-12', className)}
         {...props}
       />
     </TextClassContext.Provider>
