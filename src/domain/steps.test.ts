@@ -1,6 +1,6 @@
 import type { Entry } from './entry';
 import { completedEntry, completedShortEntry, draftEntry } from './fixtures';
-import { isStepFilled, STEPS } from './steps';
+import { firstIncompleteStep, isStepFilled, missingItems, stepNumber, STEPS } from './steps';
 
 const empty: Entry = { ...completedShortEntry, situation: '', completedAt: undefined };
 
@@ -14,6 +14,14 @@ describe('STEPS', () => {
       'realistic-thoughts',
       'outcome',
     ]);
+  });
+});
+
+describe('stepNumber', () => {
+  it('numérote les étapes de 1 à 6, comme l’interface', () => {
+    expect(stepNumber('situation')).toBe(1);
+    expect(stepNumber('questioning')).toBe(4);
+    expect(stepNumber('outcome')).toBe(6);
   });
 });
 
@@ -72,5 +80,60 @@ describe('isStepFilled', () => {
         'outcome'
       )
     ).toBe(true);
+  });
+});
+
+describe('missingItems', () => {
+  it('liste dans l’ordre les étapes vides après la Situation, obligatoire, mise en question comprise', () => {
+    expect(missingItems(completedShortEntry)).toEqual([
+      { message: 'Aucune pensée automatique', step: 'automatic-thoughts' },
+      { message: 'Aucune émotion', step: 'emotions' },
+      { message: 'Aucune mise en question', step: 'questioning' },
+      { message: 'Aucune pensée réaliste', step: 'realistic-thoughts' },
+    ]);
+  });
+
+  it('signale une émotion sans intensité', () => {
+    expect(
+      missingItems({
+        ...completedEntry,
+        emotions: [
+          { id: 'e', label: 'Peur', before: 3, after: 1 },
+          { id: 'f', label: 'Honte', before: undefined },
+        ],
+      })
+    ).toEqual([{ message: 'Une émotion sans intensité', step: 'emotions' }]);
+  });
+
+  it('ne liste jamais le résultat, même sans aucune réévaluation', () => {
+    expect(missingItems(draftEntry)).toEqual([
+      { message: 'Aucune mise en question', step: 'questioning' },
+      { message: 'Aucune pensée réaliste', step: 'realistic-thoughts' },
+    ]);
+    expect(
+      missingItems({ ...completedEntry, emotions: [{ id: 'e', label: 'Peur', before: 4 }] })
+    ).toEqual([]);
+  });
+
+  it('est vide pour une entrée remplie', () => {
+    expect(missingItems(completedEntry)).toEqual([]);
+  });
+});
+
+describe('firstIncompleteStep', () => {
+  it('renvoie la première étape vide dans l’ordre des étapes', () => {
+    expect(firstIncompleteStep(draftEntry)).toBe('questioning');
+    expect(firstIncompleteStep(completedShortEntry)).toBe('automatic-thoughts');
+    expect(firstIncompleteStep(empty)).toBe('situation');
+  });
+
+  it('renvoie le résultat quand seules les réévaluations manquent', () => {
+    expect(
+      firstIncompleteStep({ ...completedEntry, emotions: [{ id: 'e', label: 'Peur', before: 4 }] })
+    ).toBe('outcome');
+  });
+
+  it('se replie sur le résultat quand aucune étape n’est vide', () => {
+    expect(firstIncompleteStep(completedEntry)).toBe('outcome');
   });
 });
