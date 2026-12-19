@@ -36,3 +36,27 @@ export function isStepFilled(entry: StepContent, step: Step): boolean {
       return entry.emotions.length > 0 && entry.emotions.every((e) => e.after !== undefined);
   }
 }
+
+export type MissingItem = { message: string; step: Step };
+
+export function missingItems(entry: StepContent): MissingItem[] {
+  const items: MissingItem[] = [];
+  if (!isStepFilled(entry, 'automatic-thoughts')) {
+    items.push({ message: 'Aucune pensée automatique', step: 'automatic-thoughts' });
+  }
+  if (!isStepFilled(entry, 'emotions')) {
+    const message = entry.emotions.length === 0 ? 'Aucune émotion' : 'Une émotion sans intensité';
+    items.push({ message, step: 'emotions' });
+  }
+  if (!isStepFilled(entry, 'questioning')) {
+    items.push({ message: 'Aucune mise en question', step: 'questioning' });
+  }
+  if (!isStepFilled(entry, 'realistic-thoughts')) {
+    items.push({ message: 'Aucune pensée réaliste', step: 'realistic-thoughts' });
+  }
+  return items;
+}
+
+export function firstIncompleteStep(entry: StepContent): Step {
+  return STEPS.find((step) => !isStepFilled(entry, step)) ?? 'outcome';
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { createContext, use, useCallback, useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import type { UseFormReturn } from 'react-hook-form';
 
@@ -7,6 +7,10 @@ import { useEntryStore } from '@/store';
 import type { FormValues } from './form';
 
 const DELAY_MS = 500;
+
+export const FlushContext = createContext<() => void>(() => {});
+
+export const useFlush = () => use(FlushContext);
 
 export function useAutosave(form: UseFormReturn<FormValues>, delay = DELAY_MS) {
   const flushRef = useRef<() => void>(() => {});
