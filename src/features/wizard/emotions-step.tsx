@@ -75,7 +75,7 @@ export function EmotionsStep() {
             </ToggleGroupItem>
           );
         })}
-        <OtherEmotion onSubmit={add} />
+        <CustomEmotionInput onSubmit={add} />
       </ToggleGroup>
 
       {fields.length === 0 ? (
@@ -105,7 +105,7 @@ export function EmotionsStep() {
   );
 }
 
-function OtherEmotion({ onSubmit }: { onSubmit: (label: string) => void }) {
+function CustomEmotionInput({ onSubmit }: { onSubmit: (label: string) => void }) {
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState('');
 
@@ -117,7 +117,7 @@ function OtherEmotion({ onSubmit }: { onSubmit: (label: string) => void }) {
   if (editing) {
     return (
       <Input
-        accessibilityLabel="Autre émotion"
+        accessibilityLabel="Émotion perso"
         placeholder="Nom de l’émotion"
         className="h-11 min-h-11 min-w-40 rounded-full px-3.5 text-subheadline"
         autoFocus

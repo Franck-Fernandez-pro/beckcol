@@ -35,16 +35,16 @@ export function OutcomeStep({ id }: { id: string }) {
   const [afterOverrides, setAfterOverrides] = useState<Record<string, number>>({});
   const [missing, setMissing] = useState<MissingItem[]>([]);
 
-  const complete = () => {
+  const completeAsIs = () => {
     useEntryStore.getState().completeEntry(id);
     closeToDetail();
   };
 
-  const finish = () => {
+  const complete = () => {
     setValue('emotions', reassess(getValues('emotions'), afterOverrides));
     flush();
     const items = missingItems(getValues());
-    if (items.length === 0) complete();
+    if (items.length === 0) completeAsIs();
     else setMissing(items);
   };
 
@@ -54,7 +54,7 @@ export function OutcomeStep({ id }: { id: string }) {
   };
 
   return (
-    <WizardScreen id={id} step="outcome" primaryAction={{ label: 'Terminer', onPress: finish }}>
+    <WizardScreen id={id} step="outcome" primaryAction={{ label: 'Terminer', onPress: complete }}>
       {emotions.length === 0 ? (
         <NoEmotion onOpenEmotions={() => goTo('emotions')} />
       ) : (
@@ -82,7 +82,7 @@ export function OutcomeStep({ id }: { id: string }) {
         items={missing}
         onClose={() => setMissing([])}
         onOpenStep={openStep}
-        onComplete={complete}
+        onCompleteAsIs={completeAsIs}
       />
     </WizardScreen>
   );
@@ -142,10 +142,15 @@ type MissingItemsDialogProps = {
   items: MissingItem[];
   onClose: () => void;
   onOpenStep: (step: Step) => void;
-  onComplete: () => void;
+  onCompleteAsIs: () => void;
 };
 
-function MissingItemsDialog({ items, onClose, onOpenStep, onComplete }: MissingItemsDialogProps) {
+function MissingItemsDialog({
+  items,
+  onClose,
+  onOpenStep,
+  onCompleteAsIs,
+}: MissingItemsDialogProps) {
   return (
     <AlertDialog open={items.length > 0} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent className="mx-4 gap-4 self-stretch bg-card px-5 pb-5 pt-6">
@@ -177,7 +182,7 @@ function MissingItemsDialog({ items, onClose, onOpenStep, onComplete }: MissingI
           })}
         </View>
         <AlertDialogFooter className="flex-col gap-2.5">
-          <AlertDialogAction className="min-h-12" onPress={onComplete}>
+          <AlertDialogAction className="min-h-12" onPress={onCompleteAsIs}>
             <Text>Terminer quand même</Text>
           </AlertDialogAction>
           <AlertDialogCancel className="min-h-12 bg-card">
