@@ -13,6 +13,7 @@ import { Card } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
 
 import type { FormValues } from './form';
 
@@ -28,6 +29,7 @@ export function ThoughtList({ name, title }: ThoughtListProps) {
   const { fields, append, remove } = useFieldArray({ control, name, keyName: 'key' });
   const [text, setText] = useState('');
   const [belief, setBelief] = useState(DEFAULT_BELIEF);
+  const canAdd = text.trim() !== '';
 
   const add = () => {
     append({ id: randomUUID(), text: text.trim(), belief });
@@ -61,12 +63,12 @@ export function ThoughtList({ name, title }: ThoughtListProps) {
           <Text className="text-caption tabular-nums text-muted-foreground">100 %</Text>
         </View>
         <Button
-          variant="outline"
-          className="min-h-12 bg-card"
-          disabled={text.trim() === ''}
+          variant={canAdd ? 'default' : 'outline'}
+          className={cn('min-h-12', !canAdd && 'bg-card')}
+          disabled={!canAdd}
           onPress={add}>
-          <Icon as={PlusIcon} className="size-[18px] text-foreground" />
-          <Text className="font-medium">Ajouter</Text>
+          <Icon as={PlusIcon} className="size-[18px]" />
+          <Text className={cn(!canAdd && 'font-medium')}>Ajouter</Text>
         </Button>
       </Card>
 
