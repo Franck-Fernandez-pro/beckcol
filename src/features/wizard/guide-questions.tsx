@@ -16,9 +16,7 @@ export function GuideQuestions() {
         accessibilityLabel={`Questions-guides ${GUIDE_QUESTIONS.length}`}
         className="min-h-13 flex-row items-center gap-2.5 px-3.5">
         <Icon as={LightbulbIcon} className="size-5 text-accent-foreground" />
-        <Text className="flex-1 text-base font-semibold text-accent-foreground">
-          Questions-guides
-        </Text>
+        <Text className="flex-1 font-semibold text-accent-foreground">Questions-guides</Text>
         <Text className="text-footnote font-medium text-accent-foreground">
           {GUIDE_QUESTIONS.length}
         </Text>

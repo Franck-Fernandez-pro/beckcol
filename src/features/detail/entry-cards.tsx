@@ -29,7 +29,7 @@ export function EntryCards({ entry, onOpenStep }: EntryCardsProps) {
       <EntryCard title="Émotions" empty={entry.emotions.length === 0} {...card('emotions')}>
         {entry.emotions.map((emotion, index) => (
           <Row key={emotion.id} first={index === 0}>
-            <Text className="flex-1 text-[16px] leading-[23px]">{emotion.label}</Text>
+            <Text className="flex-1">{emotion.label}</Text>
             <Value>{emotion.before === undefined ? 'À évaluer' : `${emotion.before} / 10`}</Value>
           </Row>
         ))}
@@ -105,13 +105,13 @@ function EntryCard({ title, empty, step, onOpenStep, children }: EntryCardProps)
 }
 
 function Paragraph({ children }: { children: ReactNode }) {
-  return <Text className="text-[16px] leading-[23px]">{children}</Text>;
+  return <Text>{children}</Text>;
 }
 
 function ThoughtRows({ thoughts }: { thoughts: Thought[] }) {
   return thoughts.map((thought, index) => (
     <Row key={thought.id} first={index === 0}>
-      <Text className="flex-1 text-[16px] leading-[23px]">{thought.text}</Text>
+      <Text className="flex-1">{thought.text}</Text>
       <Value>{`${thought.belief} %`}</Value>
     </Row>
   ));

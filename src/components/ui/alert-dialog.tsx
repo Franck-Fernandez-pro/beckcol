@@ -58,7 +58,7 @@ function AlertDialogContent({
       <AlertDialogOverlay>
         <AlertDialogPrimitive.Content
           className={cn(
-            'bg-background border-border z-50 flex flex-col gap-4 rounded-dialog border p-6 shadow-lg sm:max-w-lg',
+            'z-50 mx-4 flex flex-col gap-4 self-stretch rounded-dialog border border-border bg-card px-5 pb-5 pt-6 shadow-lg sm:max-w-lg',
             Platform.select({
               web: 'animate-in fade-in-0 zoom-in-95 web:max-w-[calc(100%-2rem)] duration-200',
             }),
@@ -72,20 +72,11 @@ function AlertDialogContent({
 }
 
 function AlertDialogHeader({ className, ...props }: ViewProps) {
-  return (
-    <TextClassContext.Provider value="text-center sm:text-left">
-      <View className={cn('flex flex-col gap-2', className)} {...props} />
-    </TextClassContext.Provider>
-  );
+  return <View className={cn('flex flex-col gap-2', className)} {...props} />;
 }
 
 function AlertDialogFooter({ className, ...props }: ViewProps) {
-  return (
-    <View
-      className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
-      {...props}
-    />
-  );
+  return <View className={cn('flex flex-col gap-2.5', className)} {...props} />;
 }
 
 function AlertDialogTitle({
@@ -94,7 +85,7 @@ function AlertDialogTitle({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
   return (
     <AlertDialogPrimitive.Title
-      className={cn('text-foreground text-lg font-semibold', className)}
+      className={cn('text-title-3 font-semibold text-foreground', className)}
       {...props}
     />
   );
@@ -106,7 +97,7 @@ function AlertDialogDescription({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
   return (
     <AlertDialogPrimitive.Description
-      className={cn('text-muted-foreground text-sm', className)}
+      className={cn('text-subheadline text-muted-foreground', className)}
       {...props}
     />
   );
@@ -122,7 +113,7 @@ function AlertDialogAction({
   return (
     <TextClassContext.Provider value={buttonTextVariants({ variant })}>
       <AlertDialogPrimitive.Action
-        className={cn(buttonVariants({ variant }), className)}
+        className={cn(buttonVariants({ variant }), 'min-h-12', className)}
         {...props}
       />
     </TextClassContext.Provider>
@@ -136,7 +127,7 @@ function AlertDialogCancel({
   return (
     <TextClassContext.Provider value={buttonTextVariants({ variant: 'outline' })}>
       <AlertDialogPrimitive.Cancel
-        className={cn(buttonVariants({ variant: 'outline' }), className)}
+        className={cn(buttonVariants({ variant: 'outline' }), 'min-h-12 bg-card', className)}
         {...props}
       />
     </TextClassContext.Provider>

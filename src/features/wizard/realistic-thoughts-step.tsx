@@ -46,7 +46,7 @@ function AutomaticThoughtsReminder() {
               'flex-row items-baseline gap-3',
               index > 0 && 'border-t border-border pt-2.5'
             )}>
-            <Text className="flex-1 text-[16px] leading-[23px]">{thought.text}</Text>
+            <Text className="flex-1">{thought.text}</Text>
             <Text className="text-footnote font-semibold tabular-nums text-muted-foreground">
               {thought.belief} %
             </Text>
