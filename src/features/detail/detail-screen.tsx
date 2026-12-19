@@ -10,7 +10,7 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { displayTitle } from '@/domain/display-title';
 import type { Entry } from '@/domain/entry';
-import { firstIncompleteStep, STEPS, type Step } from '@/domain/steps';
+import { firstIncompleteStep, stepNumber, type Step } from '@/domain/steps';
 import { DeleteEntryDialog } from '@/features/delete-entry/delete-entry-dialog';
 import { STEP_COPY } from '@/features/wizard/steps-copy';
 import { formatEntryDate } from '@/lib/format-date';
@@ -94,7 +94,7 @@ function Resume({ step, onResume }: { step: Step; onResume: (step: Step) => void
         <Icon as={ArrowRightIcon} className="size-[18px] text-primary-foreground" />
       </Button>
       <Text className="text-center text-caption text-muted-foreground">
-        {`Reprend à l’étape ${STEPS.indexOf(step) + 1} · ${STEP_COPY[step].title}`}
+        {`Reprend à l’étape ${stepNumber(step)} · ${STEP_COPY[step].title}`}
       </Text>
     </View>
   );

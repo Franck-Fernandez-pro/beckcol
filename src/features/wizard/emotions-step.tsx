@@ -8,7 +8,12 @@ import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { customEmotions, hasEmotion, PREDEFINED_EMOTIONS } from '@/domain/emotions';
+import {
+  customEmotions,
+  hasEmotion,
+  isSameEmotionLabel,
+  PREDEFINED_EMOTIONS,
+} from '@/domain/emotions';
 import { cn } from '@/lib/utils';
 import { useEntryStore } from '@/store';
 
@@ -30,7 +35,7 @@ export function EmotionsStep() {
   const add = (label: string) => {
     const trimmed = label.trim();
     if (trimmed === '' || hasEmotion(fields, trimmed)) return;
-    const chipLabel = chips.find((chip) => hasEmotion([{ label: chip }], trimmed));
+    const chipLabel = chips.find((chip) => isSameEmotionLabel(chip, trimmed));
     append({ id: randomUUID(), label: chipLabel ?? trimmed });
   };
 

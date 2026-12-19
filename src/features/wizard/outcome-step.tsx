@@ -17,7 +17,8 @@ import { Card } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import type { Emotion } from '@/domain/entry';
-import { missingItems, STEPS, type MissingItem, type Step } from '@/domain/steps';
+import { reassess } from '@/domain/outcome';
+import { missingItems, stepNumber, type MissingItem, type Step } from '@/domain/steps';
 import { useEntryStore } from '@/store';
 
 import type { FormValues } from './form';
@@ -31,10 +32,8 @@ export function OutcomeStep({ id }: { id: string }) {
   const emotions = useWatch({ control, name: 'emotions' });
   const flush = useFlush();
   const { goTo, closeToDetail } = useStepNavigation(id, 'outcome');
-  const [touched, setTouched] = useState<Record<string, number>>({});
+  const [afterOverrides, setAfterOverrides] = useState<Record<string, number>>({});
   const [missing, setMissing] = useState<MissingItem[]>([]);
-
-  const afterOf = (emotion: Emotion) => touched[emotion.id] ?? emotion.after ?? emotion.before;
 
   const complete = () => {
     useEntryStore.getState().completeEntry(id);
@@ -42,20 +41,14 @@ export function OutcomeStep({ id }: { id: string }) {
   };
 
   const finish = () => {
-    setValue(
-      'emotions',
-      getValues('emotions').map((emotion) => {
-        const after = afterOf(emotion);
-        return after === undefined ? emotion : { ...emotion, after };
-      })
-    );
+    setValue('emotions', reassess(getValues('emotions'), afterOverrides));
     flush();
     const items = missingItems(getValues());
     if (items.length === 0) complete();
     else setMissing(items);
   };
 
-  const open = (step: Step) => {
+  const openStep = (step: Step) => {
     setMissing([]);
     goTo(step);
   };
@@ -67,12 +60,13 @@ export function OutcomeStep({ id }: { id: string }) {
       ) : (
         <View className="gap-5">
           <View>
-            {emotions.map((emotion) => (
+            {reassess(emotions, afterOverrides).map((emotion) => (
               <OutcomeRow
                 key={emotion.id}
                 emotion={emotion}
-                after={afterOf(emotion)}
-                onChange={(after) => setTouched((values) => ({ ...values, [emotion.id]: after }))}
+                onChange={(after) =>
+                  setAfterOverrides((overrides) => ({ ...overrides, [emotion.id]: after }))
+                }
               />
             ))}
           </View>
@@ -87,7 +81,7 @@ export function OutcomeStep({ id }: { id: string }) {
       <MissingItemsDialog
         items={missing}
         onClose={() => setMissing([])}
-        onOpenStep={open}
+        onOpenStep={openStep}
         onComplete={complete}
       />
     </WizardScreen>
@@ -96,11 +90,10 @@ export function OutcomeStep({ id }: { id: string }) {
 
 type OutcomeRowProps = {
   emotion: Emotion;
-  after: number | undefined;
   onChange: (after: number) => void;
 };
 
-function OutcomeRow({ emotion, after, onChange }: OutcomeRowProps) {
+function OutcomeRow({ emotion, onChange }: OutcomeRowProps) {
   return (
     <View className="gap-0.5 border-t border-border pb-3 pt-2">
       <View className="min-h-11 flex-row items-center gap-2.5">
@@ -111,12 +104,12 @@ function OutcomeRow({ emotion, after, onChange }: OutcomeRowProps) {
           </Badge>
         )}
         <View className="min-w-[58px] items-end">
-          <IntensityValue value={after} />
+          <IntensityValue value={emotion.after} />
         </View>
       </View>
       <IntensitySlider
         accessibilityLabel={`Intensité après ${emotion.label}`}
-        value={after}
+        value={emotion.after}
         onChange={onChange}
         marker={emotion.before}
       />
@@ -166,7 +159,7 @@ function MissingItemsDialog({ items, onClose, onOpenStep, onComplete }: MissingI
         </View>
         <View className="overflow-hidden rounded-lg border border-border">
           {items.map((item, index) => {
-            const stepLabel = `Étape ${STEPS.indexOf(item.step) + 1}`;
+            const stepLabel = `Étape ${stepNumber(item.step)}`;
             return (
               <Fragment key={item.step}>
                 {index > 0 && <View className="h-px bg-border" />}

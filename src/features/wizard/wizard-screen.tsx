@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
-import { isStepFilled, STEPS, type Step } from '@/domain/steps';
+import { isStepFilled, stepNumber, STEPS, type Step } from '@/domain/steps';
 
 import type { FormValues } from './form';
 import { StepIndicator } from './step-indicator';
@@ -77,7 +77,7 @@ export function WizardScreen({ id, step, primaryAction, children }: WizardScreen
           className="grow gap-5 px-5 pb-6 pt-2">
           <View className="gap-2">
             <Text className="text-footnote font-medium text-muted-foreground">
-              Étape {index + 1} sur 6
+              Étape {stepNumber(step)} sur 6
             </Text>
             <Text variant="h2">{copy.title}</Text>
             <Text variant="muted">{copy.instruction}</Text>

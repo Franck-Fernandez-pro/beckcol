@@ -15,6 +15,10 @@ export function isStep(value: unknown): value is Step {
   return typeof value === 'string' && (STEPS as readonly string[]).includes(value);
 }
 
+export function stepNumber(step: Step): number {
+  return STEPS.indexOf(step) + 1;
+}
+
 type StepContent = Pick<
   Entry,
   'situation' | 'automaticThoughts' | 'emotions' | 'questioning' | 'realisticThoughts'
