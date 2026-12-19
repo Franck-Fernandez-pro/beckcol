@@ -30,7 +30,7 @@ export function OutcomeStep({ id }: { id: string }) {
   const { control, getValues, setValue } = useFormContext<FormValues>();
   const emotions = useWatch({ control, name: 'emotions' });
   const flush = useFlush();
-  const { goTo, close } = useStepNavigation(id, 'outcome');
+  const { goTo, closeToDetail } = useStepNavigation(id, 'outcome');
   const [touched, setTouched] = useState<Record<string, number>>({});
   const [missing, setMissing] = useState<MissingItem[]>([]);
 
@@ -38,7 +38,7 @@ export function OutcomeStep({ id }: { id: string }) {
 
   const complete = () => {
     useEntryStore.getState().completeEntry(id);
-    close();
+    closeToDetail();
   };
 
   const finish = () => {

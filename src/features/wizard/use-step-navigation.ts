@@ -32,5 +32,8 @@ export function useStepNavigation(id: string, step: Step) {
 
   const close = () => navigation.getParent()?.goBack();
 
-  return { goTo, close, repairStack };
+  // Revient au Détail s'il est sous le wizard, sinon le met à la place du wizard.
+  const closeToDetail = () => router.dismissTo(`/entry/${id}`);
+
+  return { goTo, close, closeToDetail, repairStack };
 }
