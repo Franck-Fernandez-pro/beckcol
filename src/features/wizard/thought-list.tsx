@@ -1,13 +1,14 @@
 import Slider from '@react-native-community/slider';
 import { randomUUID } from 'expo-crypto';
-import { PlusIcon, Trash2Icon } from 'lucide-react-native';
+import { PlusIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { Pressable as GesturePressable } from 'react-native-gesture-handler';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { withUniwind } from 'uniwind';
 
+import { SwipeDeleteAction } from '@/components/swipe-delete-action';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
@@ -84,7 +85,7 @@ export function ThoughtList({ name, title }: ThoughtListProps) {
                 <Swipeable
                   friction={2}
                   rightThreshold={46}
-                  renderRightActions={() => <DeleteAction onPress={onDelete} />}>
+                  renderRightActions={() => <SwipeDeleteAction onPress={onDelete} />}>
                   <Card className="gap-0.5 px-3.5 pb-1 pt-3">
                     <Controller
                       control={control}
@@ -168,20 +169,6 @@ function ThoughtText({ value, onChange, onBlur, onDelete }: ThoughtTextProps) {
       hitSlop={{ top: 12, bottom: 8 }}>
       <Text>{value}</Text>
     </GesturePressable>
-  );
-}
-
-function DeleteAction({ onPress }: { onPress: () => void }) {
-  return (
-    <Pressable
-      role="button"
-      accessibilityLabel="Supprimer"
-      accessibilityElementsHidden
-      onPress={onPress}
-      className="w-[92px] items-center justify-center gap-1 bg-destructive">
-      <Icon as={Trash2Icon} className="size-5 text-destructive-foreground" />
-      <Text className="text-footnote font-semibold text-destructive-foreground">Supprimer</Text>
-    </Pressable>
   );
 }
 

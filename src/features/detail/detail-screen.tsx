@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { ArrowRightIcon, ChevronLeftIcon } from 'lucide-react-native';
+import { ArrowRightIcon, ChevronLeftIcon, Trash2Icon } from 'lucide-react-native';
+import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,6 +11,7 @@ import { Text } from '@/components/ui/text';
 import { displayTitle } from '@/domain/display-title';
 import type { Entry } from '@/domain/entry';
 import { firstIncompleteStep, STEPS, type Step } from '@/domain/steps';
+import { DeleteEntryDialog } from '@/features/delete-entry/delete-entry-dialog';
 import { STEP_COPY } from '@/features/wizard/steps-copy';
 import { formatEntryDate } from '@/lib/format-date';
 import { selectEntryById } from '@/store/entry-store';
@@ -22,6 +24,13 @@ export function DetailScreen({ id }: { id: string }) {
   const insets = useSafeAreaInsets();
   const entry = useEntryStore(selectEntryById(id));
   const openStep = (step: Step) => router.push(`/entry/${id}/edit/${step}`);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+
+  const deleteEntry = () => {
+    setConfirmingDelete(false);
+    router.dismissTo('/');
+    useEntryStore.getState().deleteEntry(id);
+  };
 
   return (
     <View className="flex-1 bg-background" style={{ paddingTop: insets.top }}>
@@ -43,8 +52,14 @@ export function DetailScreen({ id }: { id: string }) {
           {!entry.completedAt && <Resume step={firstIncompleteStep(entry)} onResume={openStep} />}
           <EmotionSummary emotions={entry.emotions} />
           <EntryCards entry={entry} onOpenStep={openStep} />
+          <DeleteLink onPress={() => setConfirmingDelete(true)} />
         </ScrollView>
       )}
+      <DeleteEntryDialog
+        open={confirmingDelete}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={deleteEntry}
+      />
     </View>
   );
 }
@@ -81,6 +96,20 @@ function Resume({ step, onResume }: { step: Step; onResume: (step: Step) => void
       <Text className="text-center text-caption text-muted-foreground">
         {`Reprend à l’étape ${STEPS.indexOf(step) + 1} · ${STEP_COPY[step].title}`}
       </Text>
+    </View>
+  );
+}
+
+function DeleteLink({ onPress }: { onPress: () => void }) {
+  return (
+    <View className="items-center pt-2">
+      <Pressable
+        role="button"
+        onPress={onPress}
+        className="h-11 flex-row items-center gap-2 px-4 active:opacity-70">
+        <Icon as={Trash2Icon} className="size-[18px] text-destructive" />
+        <Text className="text-subheadline font-medium text-destructive">Supprimer l’entrée</Text>
+      </Pressable>
     </View>
   );
 }
