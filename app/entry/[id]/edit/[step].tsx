@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { isStep, type Step } from '@/domain/steps';
 import { QuestioningStep } from '@/features/wizard/questioning-step';
+import { RealisticThoughtsStep } from '@/features/wizard/realistic-thoughts-step';
 import { SituationStep } from '@/features/wizard/situation-step';
 import { ThoughtList } from '@/features/wizard/thought-list';
 import { WizardScreen } from '@/features/wizard/wizard-screen';
@@ -11,6 +12,7 @@ const STEP_CONTENT: Partial<Record<Step, ReactNode>> = {
   situation: <SituationStep />,
   'automatic-thoughts': <ThoughtList name="automaticThoughts" title="Pensées ajoutées" />,
   questioning: <QuestioningStep />,
+  'realistic-thoughts': <RealisticThoughtsStep />,
 };
 
 export default function StepRoute() {
