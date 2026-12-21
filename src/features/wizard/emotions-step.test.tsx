@@ -1,15 +1,13 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { FormProvider, useForm } from 'react-hook-form';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 
 import type { Entry } from '@/domain/entry';
 import { completedEntry, CUSTOM_EMOTIONS } from '@/domain/fixtures';
 import { isStepFilled } from '@/domain/steps';
 import { selectEntryById } from '@/store/entry-store';
 import { useEntryStore } from '@/store';
+import { renderInEditSession } from '@/test-utils/render-in-edit-session';
 
 import { EmotionsStep } from './emotions-step';
-import { initialValues, type FormValues } from './form';
-import { useAutosave } from './use-autosave';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'emotion-id' }));
 
@@ -21,21 +19,7 @@ const otherEntry: Entry = {
   emotions: CUSTOM_EMOTIONS.map((label, i) => ({ id: `other-em-${i}`, label, before: 4 })),
 };
 
-function Harness({ values }: { values: Partial<FormValues> }) {
-  const form = useForm<FormValues>({
-    defaultValues: { ...initialValues('new', undefined), situation: 'Réunion', ...values },
-  });
-  useAutosave(form);
-  return (
-    <FormProvider {...form}>
-      <EmotionsStep />
-    </FormProvider>
-  );
-}
-
-async function renderStep(values: Partial<FormValues> = {}) {
-  await render(<Harness values={values} />);
-}
+const renderStep = (entry: Partial<Entry> = {}) => renderInEditSession(<EmotionsStep />, { entry });
 
 async function waitForAutosave() {
   await act(async () => jest.advanceTimersByTime(500));

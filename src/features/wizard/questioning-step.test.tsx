@@ -1,12 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { FormProvider, useForm } from 'react-hook-form';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 
 import { selectEntryById } from '@/store/entry-store';
 import { useEntryStore } from '@/store';
+import { renderInEditSession } from '@/test-utils/render-in-edit-session';
 
-import { initialValues, type FormValues } from './form';
 import { QuestioningStep } from './questioning-step';
-import { useAutosave } from './use-autosave';
 
 const GUIDE_QUESTIONS_FROM_SPEC = [
   'Quelle est la probabilité que cette pensée soit vraie ? Qu’elle soit fausse ?',
@@ -22,21 +20,7 @@ const GUIDE_QUESTIONS_FROM_SPEC = [
 
 const saved = () => selectEntryById('new')(useEntryStore.getState());
 
-function Harness({ children }: { children: React.ReactNode }) {
-  const form = useForm<FormValues>({
-    defaultValues: { ...initialValues('new', undefined), situation: 'Réunion' },
-  });
-  useAutosave(form);
-  return <FormProvider {...form}>{children}</FormProvider>;
-}
-
-async function renderStep() {
-  await render(
-    <Harness>
-      <QuestioningStep />
-    </Harness>
-  );
-}
+const renderStep = () => renderInEditSession(<QuestioningStep />, { entry: {} });
 
 beforeEach(async () => {
   jest.useFakeTimers();

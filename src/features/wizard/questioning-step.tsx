@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { Textarea } from '@/components/ui/textarea';
 
-import type { FormValues } from './form';
+import type { FormValues } from './entry-edit-session';
 import { GuideQuestions } from './guide-questions';
 
 export function QuestioningStep() {

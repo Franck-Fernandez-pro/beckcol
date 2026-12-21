@@ -19,34 +19,30 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import type { Emotion } from '@/domain/entry';
 import { reassess } from '@/domain/outcome';
-import { missingItems, stepNumber, type MissingItem, type Step } from '@/domain/steps';
-import { useEntryStore } from '@/store';
+import { stepNumber, type MissingItem, type Step } from '@/domain/steps';
 
-import type { FormValues } from './form';
+import { useEntryEditSession, type FormValues } from './entry-edit-session';
 import { IntensityRow, IntensityValue } from './intensity-slider';
-import { useFlush } from './use-autosave';
 import { useStepNavigation } from './use-step-navigation';
 import { WizardScreen } from './wizard-screen';
 
 export function OutcomeStep({ id }: { id: string }) {
-  const { control, getValues, setValue } = useFormContext<FormValues>();
+  const { control } = useFormContext<FormValues>();
   const emotions = useWatch({ control, name: 'emotions' });
-  const flush = useFlush();
+  const session = useEntryEditSession();
   const { goTo, closeToDetail } = useStepNavigation(id, 'outcome');
   const [afterOverrides, setAfterOverrides] = useState<Record<string, number>>({});
   const [missing, setMissing] = useState<MissingItem[]>([]);
 
-  const completeAndClose = () => {
-    useEntryStore.getState().completeEntry(id);
-    closeToDetail();
+  const complete = () => {
+    const result = session.complete(afterOverrides);
+    if (result.status === 'completed') closeToDetail();
+    else setMissing(result.missing);
   };
 
-  const complete = () => {
-    setValue('emotions', reassess(getValues('emotions'), afterOverrides));
-    flush();
-    const items = missingItems(getValues());
-    if (items.length === 0) completeAndClose();
-    else setMissing(items);
+  const completeAnyway = () => {
+    session.completeAnyway();
+    closeToDetail();
   };
 
   const openStep = (step: Step) => {
@@ -83,7 +79,7 @@ export function OutcomeStep({ id }: { id: string }) {
         items={missing}
         onClose={() => setMissing([])}
         onOpenStep={openStep}
-        onCompleteAnyway={completeAndClose}
+        onCompleteAnyway={completeAnyway}
       />
     </WizardScreen>
   );

@@ -1,37 +1,23 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { FormProvider, useForm } from 'react-hook-form';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 
+import type { Entry } from '@/domain/entry';
 import { selectEntryById } from '@/store/entry-store';
 import { useEntryStore } from '@/store';
+import { renderInEditSession } from '@/test-utils/render-in-edit-session';
 
-import { initialValues, type FormValues } from './form';
 import { ThoughtList } from './thought-list';
-import { useAutosave } from './use-autosave';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'thought-id' }));
 
 const saved = () => selectEntryById('new')(useEntryStore.getState());
 
-function Harness({ children, values }: { children: React.ReactNode; values: Partial<FormValues> }) {
-  const form = useForm<FormValues>({
-    defaultValues: { ...initialValues('new', undefined), situation: 'Réunion', ...values },
-  });
-  useAutosave(form);
-  return (
-    <GestureHandlerRootView>
-      <FormProvider {...form}>{children}</FormProvider>
-    </GestureHandlerRootView>
-  );
-}
+const renderList = (entry: Partial<Entry> = {}) =>
+  renderInEditSession(<ThoughtList name="automaticThoughts" title="Pensées ajoutées" />, { entry });
 
-async function renderList(values: Partial<FormValues> = {}) {
-  await render(
-    <Harness values={values}>
-      <ThoughtList name="automaticThoughts" title="Pensées ajoutées" />
-    </Harness>
-  );
-}
+const renderRealisticList = (entry: Partial<Entry> = {}) =>
+  renderInEditSession(<ThoughtList name="realisticThoughts" title="Pensées réalistes ajoutées" />, {
+    entry,
+  });
 
 async function waitForAutosave() {
   await act(async () => jest.advanceTimersByTime(500));
@@ -119,11 +105,7 @@ describe('ThoughtList', () => {
   });
 
   it('propose un exemple de pensée réaliste, pas de pensée automatique', async () => {
-    await render(
-      <Harness values={{}}>
-        <ThoughtList name="realisticThoughts" title="Pensées réalistes ajoutées" />
-      </Harness>
-    );
+    await renderRealisticList();
 
     expect(screen.getByLabelText('Nouvelle pensée')).toHaveProp(
       'placeholder',
@@ -132,11 +114,7 @@ describe('ThoughtList', () => {
   });
 
   it('se branche sur les pensées réalistes avec son propre titre', async () => {
-    await render(
-      <Harness values={{ automaticThoughts: [first] }}>
-        <ThoughtList name="realisticThoughts" title="Pensées réalistes ajoutées" />
-      </Harness>
-    );
+    await renderRealisticList({ automaticThoughts: [first] });
 
     await fireEvent.changeText(
       screen.getByLabelText('Nouvelle pensée'),
