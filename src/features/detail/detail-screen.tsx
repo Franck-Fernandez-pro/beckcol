@@ -28,6 +28,7 @@ export function DetailScreen({ id }: { id: string }) {
 
   const deleteEntry = () => {
     setConfirmingDelete(false);
+    // Quitter d'abord : supprimer avant viderait le Détail pendant l'animation de retour.
     router.dismissTo('/');
     useEntryStore.getState().deleteEntry(id);
   };
