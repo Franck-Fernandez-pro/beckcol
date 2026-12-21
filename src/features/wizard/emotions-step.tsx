@@ -17,7 +17,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useEntryStore } from '@/store';
 
-import type { FormValues } from './form';
+import type { FormValues } from './entry-edit-session';
 import { IntensityRow, IntensityValue } from './intensity-slider';
 
 export function EmotionsStep() {

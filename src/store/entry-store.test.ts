@@ -1,6 +1,6 @@
 import type { StateStorage } from 'zustand/middleware';
 
-import { completedEntry, draftEntry, SEED_ENTRIES } from '@/domain/fixtures';
+import { completedEntry, completedShortEntry, draftEntry, SEED_ENTRIES } from '@/domain/fixtures';
 
 import {
   createEntryStore,
@@ -28,7 +28,7 @@ function memoryStorage(initial: Record<string, string> = {}): StateStorage & {
 }
 
 const input = (entry: typeof draftEntry): EntryInput => {
-  const { createdAt: _c, updatedAt: _u, ...rest } = entry;
+  const { createdAt: _c, updatedAt: _u, completedAt: _d, ...rest } = entry;
   return rest;
 };
 
@@ -60,31 +60,58 @@ describe('upsertEntry', () => {
     expect(saved?.updatedAt).toBe('2026-12-18T10:05:00.000Z');
   });
 
-  it('conserve completedAt s’il existe déjà (ADR 0003)', () => {
+  it('conserve le completedAt existant à chaque écriture (ADR 0003)', () => {
     const store = createEntryStore(memoryStorage());
-    store.getState().upsertEntry(input(completedEntry));
-    store.getState().upsertEntry({ ...input(completedEntry), completedAt: undefined });
+    store.getState().upsertEntry(input(draftEntry));
+    store.getState().completeEntry(draftEntry.id);
+    jest.setSystemTime(new Date('2026-12-18T10:05:00.000Z'));
+    store.getState().upsertEntry({ ...input(draftEntry), situation: 'Modifiée' });
 
-    expect(selectEntryById(completedEntry.id)(store.getState())?.completedAt).toBe(
-      completedEntry.completedAt
+    const saved = selectEntryById(draftEntry.id)(store.getState());
+    expect(saved?.situation).toBe('Modifiée');
+    expect(saved?.completedAt).toBe('2026-12-18T10:00:00.000Z');
+  });
+});
+
+describe('completeEntry', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-12-18T10:00:00.000Z'));
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('pose completedAt sur un brouillon, sans toucher aux autres entrées', () => {
+    const store = createEntryStore(memoryStorage());
+    store.getState().upsertEntry(input(draftEntry));
+    store.getState().upsertEntry(input(completedShortEntry));
+
+    store.getState().completeEntry(draftEntry.id);
+
+    expect(selectEntryById(draftEntry.id)(store.getState())?.completedAt).toBe(
+      '2026-12-18T10:00:00.000Z'
     );
+    expect(selectEntryById(completedShortEntry.id)(store.getState())?.completedAt).toBeUndefined();
+  });
 
-    store
-      .getState()
-      .upsertEntry({ ...input(completedEntry), completedAt: '2027-01-01T00:00:00.000Z' });
-    expect(selectEntryById(completedEntry.id)(store.getState())?.completedAt).toBe(
-      completedEntry.completedAt
+  it('garde le premier completedAt quand on termine à nouveau', () => {
+    const store = createEntryStore(memoryStorage());
+    store.getState().upsertEntry(input(draftEntry));
+    store.getState().completeEntry(draftEntry.id);
+    jest.setSystemTime(new Date('2026-12-19T08:00:00.000Z'));
+
+    store.getState().completeEntry(draftEntry.id);
+
+    expect(selectEntryById(draftEntry.id)(store.getState())?.completedAt).toBe(
+      '2026-12-18T10:00:00.000Z'
     );
   });
 
-  it('pose completedAt sur un brouillon quand il est fourni', () => {
+  it('ne crée rien pour un id inconnu', () => {
     const store = createEntryStore(memoryStorage());
     store.getState().upsertEntry(input(draftEntry));
-    store.getState().upsertEntry({ ...input(draftEntry), completedAt: '2026-12-18T11:00:00.000Z' });
 
-    expect(selectEntryById(draftEntry.id)(store.getState())?.completedAt).toBe(
-      '2026-12-18T11:00:00.000Z'
-    );
+    store.getState().completeEntry('inconnu');
+
+    expect(store.getState().entries.map((e) => e.id)).toEqual([draftEntry.id]);
   });
 });
 

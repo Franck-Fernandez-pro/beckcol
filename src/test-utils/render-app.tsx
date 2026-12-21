@@ -8,7 +8,7 @@ import DetailRoute from '../../app/entry/[id]/index';
 import StepRoute from '../../app/entry/[id]/edit/[step]';
 import EditLayout from '../../app/entry/[id]/edit/_layout';
 
-function RootLayout() {
+export function TestRootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Stack screenOptions={{ headerShown: false }} />
@@ -20,7 +20,7 @@ function RootLayout() {
 export const renderApp = (initialUrl?: string) =>
   renderRouter(
     {
-      _layout: RootLayout,
+      _layout: TestRootLayout,
       index: Home,
       'entry/[id]/index': DetailRoute,
       'entry/[id]/edit/_layout': EditLayout,
