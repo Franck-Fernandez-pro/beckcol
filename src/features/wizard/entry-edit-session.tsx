@@ -1,5 +1,13 @@
 import { useNavigation } from 'expo-router';
-import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  use,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { FormProvider, useForm, type UseFormReturn } from 'react-hook-form';
 import { AppState } from 'react-native';
 
@@ -54,10 +62,10 @@ export function EntryEditSession({ id, children }: { id: string; children: React
   );
 }
 
-type Autosave = { flush: () => void; save: () => void };
+type Autosave = { saveIfPending: () => void; save: () => void };
 
 function useAutosave(form: UseFormReturn<FormValues>) {
-  const ref = useRef<Autosave>({ flush: () => {}, save: () => {} });
+  const ref = useRef<Autosave>({ saveIfPending: () => {}, save: () => {} });
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -68,39 +76,39 @@ function useAutosave(form: UseFormReturn<FormValues>) {
       pending = false;
       saveValues(form.getValues());
     };
-    const flush = () => {
+    const saveIfPending = () => {
       if (pending) save();
       else clearTimeout(timer);
     };
-    ref.current = { flush, save };
+    ref.current = { saveIfPending, save };
 
     const subscription = form.watch(() => {
       pending = true;
       clearTimeout(timer);
-      timer = setTimeout(flush, AUTOSAVE_DELAY_MS);
+      timer = setTimeout(saveIfPending, AUTOSAVE_DELAY_MS);
     });
     const appState = AppState.addEventListener('change', (state) => {
-      if (state !== 'active') flush();
+      if (state !== 'active') saveIfPending();
     });
 
     return () => {
       subscription.unsubscribe();
       appState.remove();
-      flush();
+      saveIfPending();
     };
   }, [form]);
 
   return ref;
 }
 
-function useSaveBeforeRemove(autosave: { current: Autosave }) {
+function useSaveBeforeRemove(autosave: RefObject<Autosave>) {
   const navigation = useNavigation();
   useEffect(() => {
     // 'beforeRemove' existe sur le navigateur parent mais n'est pas dans le typage générique.
     const parent = navigation as unknown as {
       addListener: (event: 'beforeRemove', callback: () => void) => () => void;
     };
-    return parent.addListener('beforeRemove', () => autosave.current.flush());
+    return parent.addListener('beforeRemove', () => autosave.current.saveIfPending());
   }, [navigation, autosave]);
 }
 
