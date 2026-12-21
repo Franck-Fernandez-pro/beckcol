@@ -23,10 +23,6 @@ Le design de l'app est dans `design/`. Lis `design/DESIGN.md` avant toute tâche
 
 Priorité en cas de désaccord : pour le domaine (termes, statut d'une entrée, modèle de données, noms de champs), `GLOSSARY.md` et `docs/adr/` font foi ; pour l'interface, `design/` fait foi.
 
-## Commentaires
-
-Le code s'explique par ses noms et ses tests. Un commentaire est l'exception : il porte un pourquoi que le code ne peut pas dire (contournement d'un typage ou d'un bug de bibliothèque, piège de plateforme, contrainte externe), en une ligne. Les directives d'outils (`eslint-disable`, `@type`, `global`) restent.
-
 ## Outillage
 
 Vérifie avec `npm run check`. Changement d'outillage ou de thème, écart entre CI et local : `docs/agents/toolchain.md`.

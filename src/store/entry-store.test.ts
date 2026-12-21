@@ -88,14 +88,40 @@ describe('upsertEntry', () => {
   });
 });
 
-describe('deleteEntry et sélecteur', () => {
-  it('supprime une entrée et renvoie undefined pour un id inconnu', () => {
+describe('deleteEntry', () => {
+  it.each([
+    ['un brouillon', draftEntry, completedEntry],
+    ['une entrée terminée', completedEntry, draftEntry],
+  ])('retire %s et seulement elle', (_label, deleted, kept) => {
     const store = createEntryStore(memoryStorage());
     store.getState().upsertEntry(input(draftEntry));
+    store.getState().upsertEntry(input(completedEntry));
+
+    store.getState().deleteEntry(deleted.id);
+
+    expect(store.getState().entries.map((e) => e.id)).toEqual([kept.id]);
+    expect(selectEntryById(deleted.id)(store.getState())).toBeUndefined();
+  });
+
+  it('persiste la suppression : l’entrée a disparu au redémarrage', () => {
+    const storage = memoryStorage();
+    const store = createEntryStore(storage);
+    store.getState().upsertEntry(input(draftEntry));
+    store.getState().upsertEntry(input(completedEntry));
+
     store.getState().deleteEntry(draftEntry.id);
 
-    expect(store.getState().entries).toEqual([]);
-    expect(selectEntryById('inconnu')(store.getState())).toBeUndefined();
+    const reloaded = createEntryStore(storage);
+    expect(reloaded.getState().entries.map((e) => e.id)).toEqual([completedEntry.id]);
+  });
+
+  it('ne change rien pour un id inconnu', () => {
+    const store = createEntryStore(memoryStorage());
+    store.getState().upsertEntry(input(draftEntry));
+
+    store.getState().deleteEntry('inconnu');
+
+    expect(store.getState().entries.map((e) => e.id)).toEqual([draftEntry.id]);
   });
 });
 
