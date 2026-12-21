@@ -30,6 +30,10 @@ const designRules = [
     message: `Couleur de la palette Tailwind : ${TOKEN_HINT}.`,
   },
   {
+    selector: inStrings(String.raw`/(?<![\w-])dark:/`),
+    message: 'Variante dark: : les tokens de global.css basculent déjà en sombre.',
+  },
+  {
     selector: inStrings(String.raw`/(?<![\w-])text-primary(?![\w-])/`),
     message: 'Texte d’accent sur le fond : text-primary-text (text-primary manque de contraste).',
   },
@@ -49,6 +53,12 @@ const designRules = [
     selector:
       'JSXAttribute[name.name="allowFontScaling"] > JSXExpressionContainer > Literal[raw="false"]',
     message: 'Dynamic Type : le texte suit la taille choisie dans les réglages.',
+  },
+  {
+    selector:
+      'NewExpression[callee.property.name="DateTimeFormat"] > ObjectExpression:has(Property[key.name=/^(weekday|day|month|year)$/]):has(Property[key.name=/^(hour|minute)$/])',
+    message:
+      'Date et heure dans un même format : le séparateur diffère entre Node (tests) et Hermes (iPhone). Formate-les séparément.',
   },
   {
     selector: inStrings(String.raw`/\b[Ff]iches?\b/`),
