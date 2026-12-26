@@ -1,33 +1,18 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { FormProvider, useForm } from 'react-hook-form';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 
+import type { Entry } from '@/domain/entry';
 import { selectEntryById } from '@/store/entry-store';
 import { useEntryStore } from '@/store';
+import { renderInEditSession } from '@/test-utils/render-in-edit-session';
 
-import { initialValues, type FormValues } from './form';
 import { RealisticThoughtsStep } from './realistic-thoughts-step';
-import { useAutosave } from './use-autosave';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'thought-id' }));
 
 const saved = () => selectEntryById('new')(useEntryStore.getState());
 
-function Harness({ values }: { values: Partial<FormValues> }) {
-  const form = useForm<FormValues>({
-    defaultValues: { ...initialValues('new', undefined), situation: 'Réunion', ...values },
-  });
-  useAutosave(form);
-  return (
-    <GestureHandlerRootView>
-      <FormProvider {...form}>
-        <RealisticThoughtsStep />
-      </FormProvider>
-    </GestureHandlerRootView>
-  );
-}
-
-const renderStep = (values: Partial<FormValues> = {}) => render(<Harness values={values} />);
+const renderStep = (entry: Partial<Entry> = {}) =>
+  renderInEditSession(<RealisticThoughtsStep />, { entry });
 
 const reminder = () => screen.getByRole('button', { name: 'Mes pensées automatiques' });
 

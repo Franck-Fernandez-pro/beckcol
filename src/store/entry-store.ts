@@ -8,7 +8,7 @@ export const STORE_KEY = 'beckcol-entries';
 
 type EntryState = { entries: Entry[] };
 
-export type EntryInput = Omit<Entry, 'createdAt' | 'updatedAt'>;
+export type EntryInput = Omit<Entry, 'createdAt' | 'updatedAt' | 'completedAt'>;
 
 type EntryActions = {
   upsertEntry: (input: EntryInput) => void;
@@ -42,7 +42,7 @@ export function createEntryStore(storage: StateStorage): EntryStore {
               ...input,
               createdAt: existing?.createdAt ?? now,
               updatedAt: now,
-              completedAt: existing?.completedAt ?? input.completedAt,
+              completedAt: existing?.completedAt,
             };
             return {
               entries: existing

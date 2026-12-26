@@ -10,7 +10,7 @@ import {
 import { Text } from '@/components/ui/text';
 import { ThoughtRows } from '@/components/value-rows';
 
-import type { FormValues } from './form';
+import type { FormValues } from './entry-edit-session';
 import { ThoughtList } from './thought-list';
 
 export function RealisticThoughtsStep() {

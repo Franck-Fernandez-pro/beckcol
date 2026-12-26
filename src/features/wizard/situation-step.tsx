@@ -9,7 +9,7 @@ import { Text } from '@/components/ui/text';
 import { Textarea } from '@/components/ui/textarea';
 import { displayTitle } from '@/domain/display-title';
 
-import type { FormValues } from './form';
+import type { FormValues } from './entry-edit-session';
 
 export function SituationStep() {
   const { control } = useFormContext<FormValues>();

@@ -16,7 +16,7 @@ import { Text } from '@/components/ui/text';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
-import type { FormValues } from './form';
+import type { FormValues } from './entry-edit-session';
 
 const DEFAULT_BELIEF = 50;
 

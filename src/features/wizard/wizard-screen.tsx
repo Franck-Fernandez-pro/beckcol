@@ -10,7 +10,7 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { isStepFilled, stepNumber, STEPS, type Step } from '@/domain/steps';
 
-import type { FormValues } from './form';
+import type { FormValues } from './entry-edit-session';
 import { StepIndicator } from './step-indicator';
 import { STEP_COPY } from './steps-copy';
 import { useStepNavigation } from './use-step-navigation';
